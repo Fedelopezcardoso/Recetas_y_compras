@@ -1,0 +1,4563 @@
+{
+ "version": 1,
+ "generado": "2026-12-30T23:04:32.417Z",
+ "recetas": [
+  {
+   "id": "des-01",
+   "tipo": "desayuno",
+   "nombre": "Avena con banana y nueces",
+   "tiempo": 5,
+   "tags": [
+    "economico",
+    "rapido",
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Avena arrollada",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Leche entera",
+     "cantidad": 200,
+     "unidad": "ml",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Banana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Nueces",
+     "cantidad": 15,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "frutos_secos"
+     ]
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cociná la avena con la leche 3-4 minutos hasta que espese.",
+    "Serví con la banana en rodajas, las nueces picadas y la miel por arriba."
+   ],
+   "tip": "Se puede preparar la noche anterior (overnight oats) y guardar en la heladera."
+  },
+  {
+   "id": "des-02",
+   "tipo": "desayuno",
+   "nombre": "Tostadas con huevo revuelto y palta",
+   "tiempo": 12,
+   "tags": [
+    "rapido",
+    "proteico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pan integral",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Palta",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Tostá el pan integral.",
+    "Revolvé los huevos con el aceite a fuego bajo para que queden cremosos.",
+    "Pisá la palta con el limón, armá las tostadas y coroná con huevo y tomate en rodajas."
+   ]
+  },
+  {
+   "id": "des-03",
+   "tipo": "desayuno",
+   "nombre": "Yogur con frutillas y granola",
+   "tiempo": 5,
+   "tags": [
+    "rapido",
+    "liviano",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Yogur natural",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Granola",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten",
+      "frutos_secos"
+     ]
+    },
+    {
+     "nombre": "Frutilla",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Poné el yogur en un bowl.",
+    "Sumá las frutillas en mitades y la granola.",
+    "Terminá con un hilo de miel."
+   ]
+  },
+  {
+   "id": "des-04",
+   "tipo": "desayuno",
+   "nombre": "Mate cocido con tostadas y queso",
+   "tiempo": 5,
+   "tags": [
+    "economico",
+    "rapido",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Mate cocido (saquitos)",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Pan",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Manteca",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    }
+   ],
+   "pasos": [
+    "Prepará el mate cocido con agua caliente.",
+    "Tostá el pan y untalo con la manteca.",
+    "Agregá el queso fresco en fetas."
+   ]
+  },
+  {
+   "id": "des-05",
+   "tipo": "desayuno",
+   "nombre": "Revuelto de huevos con espinaca",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "proteico",
+    "liviano"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Espinaca",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Salteá la espinaca con el ajo y el aceite 2 minutos.",
+    "Sumá los huevos batidos y revolvé hasta que cuajen."
+   ]
+  },
+  {
+   "id": "des-06",
+   "tipo": "desayuno",
+   "nombre": "Smoothie de banana, avena y maní",
+   "tiempo": 5,
+   "tags": [
+    "rapido",
+    "economico",
+    "proteico"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Banana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Leche entera",
+     "cantidad": 200,
+     "unidad": "ml",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Avena arrollada",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Mantequilla de maní",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "almacen",
+     "alergenos": [
+      "frutos_secos"
+     ]
+    }
+   ],
+   "pasos": [
+    "Poné todo en la licuadora.",
+    "Licuá 30 segundos hasta que quede cremoso y serví."
+   ]
+  },
+  {
+   "id": "des-07",
+   "tipo": "desayuno",
+   "nombre": "Panqueques de avena y huevo",
+   "tiempo": 15,
+   "tags": [
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Avena arrollada",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Leche entera",
+     "cantidad": 100,
+     "unidad": "ml",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Frutilla",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Manteca",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    }
+   ],
+   "pasos": [
+    "Licuá avena, huevos y leche hasta obtener una mezcla espesa.",
+    "Cociná los panqueques en una sartén con manteca, 2 minutos por lado.",
+    "Serví con las frutillas en rodajas."
+   ]
+  },
+  {
+   "id": "des-08",
+   "tipo": "desayuno",
+   "nombre": "Omelette de queso y tomate",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "proteico"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Batí los huevos con el orégano.",
+    "Volcá en la sartén caliente con aceite y cociná a fuego medio.",
+    "Rellená con queso y tomate en rodajas, doblá y serví."
+   ]
+  },
+  {
+   "id": "des-09",
+   "tipo": "desayuno",
+   "nombre": "Ensalada de frutas con yogur",
+   "tiempo": 8,
+   "tags": [
+    "liviano",
+    "rapido",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Manzana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Banana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Naranja",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Yogur natural",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá la fruta en cubos.",
+    "Mezclá con el yogur y la miel y serví frío."
+   ]
+  },
+  {
+   "id": "des-10",
+   "tipo": "desayuno",
+   "nombre": "Tostada caliente de jamón y queso",
+   "tiempo": 8,
+   "tags": [
+    "rapido",
+    "economico"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pan",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Jamón cocido",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "cerdo"
+     ]
+    },
+    {
+     "nombre": "Queso muzzarella",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Armá el sándwich con pan, jamón y queso.",
+    "Llevalo a la sartén o sandwichera 3-4 minutos hasta que el queso se derrita.",
+    "Espolvoreá orégano y serví."
+   ]
+  },
+  {
+   "id": "des-11",
+   "tipo": "desayuno",
+   "nombre": "Arepas de maíz con queso",
+   "tiempo": 20,
+   "tags": [
+    "economico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Harina de maíz precocida",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Agua",
+     "cantidad": 120,
+     "unidad": "ml",
+     "categoria": "almacen",
+     "comprar": false
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Amasá la harina con el agua tibia y una pizca de sal hasta formar una masa lisa.",
+    "Hacé bollitos, aplastálos y cocinalos en la sartén con aceite 4 minutos por lado.",
+    "Abrilos y rellená con el queso fresco."
+   ]
+  },
+  {
+   "id": "des-12",
+   "tipo": "desayuno",
+   "nombre": "Pudding de chía con frutillas",
+   "tiempo": 5,
+   "tags": [
+    "liviano",
+    "rapido",
+    "mealprep",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Chía",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Leche entera",
+     "cantidad": 200,
+     "unidad": "ml",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Frutilla",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Mezclá la chía con la leche y la miel en un frasco.",
+    "Revolvé, llevá a la heladera al menos 2 horas (ideal toda la noche).",
+    "Serví con las frutillas en mitades."
+   ]
+  },
+  {
+   "id": "des-13",
+   "tipo": "desayuno",
+   "nombre": "Tostada con ricota y miel",
+   "tiempo": 5,
+   "tags": [
+    "rapido",
+    "economico"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pan",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Ricota",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Tostá el pan.",
+    "Untá la ricota y terminá con la miel."
+   ]
+  },
+  {
+   "id": "des-14",
+   "tipo": "desayuno",
+   "nombre": "Huevos revueltos con panceta",
+   "tiempo": 10,
+   "tags": [
+    "proteico",
+    "rapido"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Panceta",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "cerdo"
+     ]
+    },
+    {
+     "nombre": "Pan",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    }
+   ],
+   "pasos": [
+    "Dorá la panceta en la sartén hasta que suelte su grasa.",
+    "Sumá los huevos batidos y revolvé hasta que cuajen.",
+    "Serví con el pan tostado."
+   ]
+  },
+  {
+   "id": "des-15",
+   "tipo": "desayuno",
+   "nombre": "Tostadas con tomate y orégano",
+   "tiempo": 7,
+   "tags": [
+    "economico",
+    "rapido",
+    "liviano"
+   ],
+   "tipos": [
+    "mediterranea",
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pan",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Tostá el pan.",
+    "Frotá el tomate rallado sobre la tostada.",
+    "Terminá con aceite de oliva, orégano y una pizca de sal."
+   ]
+  },
+  {
+   "id": "des-16",
+   "tipo": "desayuno",
+   "nombre": "Muffins de huevo y verduras",
+   "tiempo": 20,
+   "tags": [
+    "proteico",
+    "mealprep",
+    "liviano"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Espinaca",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Picá el morrón y la espinaca bien chicos.",
+    "Batí los huevos y mezclá con las verduras y el queso.",
+    "Repartí en molde de muffins aceitado y horneá 15 minutos a 180 °C."
+   ],
+   "tip": "Rinde para 2-3 días: guardalos en la heladera y calentalos 30 segundos en microondas."
+  },
+  {
+   "id": "des-17",
+   "tipo": "desayuno",
+   "nombre": "Smoothie verde de banana y espinaca",
+   "tiempo": 5,
+   "tags": [
+    "liviano",
+    "rapido",
+    "economico"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Banana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Espinaca",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Manzana",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Agua",
+     "cantidad": 150,
+     "unidad": "ml",
+     "categoria": "almacen",
+     "comprar": false
+    }
+   ],
+   "pasos": [
+    "Poné todos los ingredientes en la licuadora con el agua bien fría.",
+    "Licuá hasta que quede homogéneo y tomalo al toque."
+   ]
+  },
+  {
+   "id": "des-18",
+   "tipo": "desayuno",
+   "nombre": "Huevos al horno con papa y morrón",
+   "tiempo": 25,
+   "tags": [
+    "proteico",
+    "economico",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá la papa en cubos chicos y el morrón en tiras.",
+    "Salteá 5 minutos con aceite y pimentón en sartén apta para horno.",
+    "Hacé huecos, cascá los huevos y horneá 10 minutos a 200 °C."
+   ]
+  },
+  {
+   "id": "des-19",
+   "tipo": "desayuno",
+   "nombre": "Polenta dulce con banana y canela",
+   "tiempo": 15,
+   "tags": [
+    "economico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Polenta",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Agua",
+     "cantidad": 250,
+     "unidad": "ml",
+     "categoria": "almacen",
+     "comprar": false
+    },
+    {
+     "nombre": "Banana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Canela",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Herví el agua con la canela.",
+    "Agregá la polenta en lluvia revolviendo 2-3 minutos hasta que espese.",
+    "Serví con la banana en rodajas y la miel."
+   ]
+  },
+  {
+   "id": "des-20",
+   "tipo": "desayuno",
+   "nombre": "Revuelto asiático de arroz y huevo",
+   "tiempo": 12,
+   "tags": [
+    "rapido",
+    "economico",
+    "proteico"
+   ],
+   "tipos": [
+    "asiatica",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Arroz",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla de verdeo",
+     "cantidad": 20,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Salsa de soja",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cociná el arroz (mejor si es sobrante del día anterior).",
+    "Salteá la zanahoria en juliana y el verdeo con el aceite.",
+    "Sumá el arroz, los huevos batidos y la salsa de soja; revolvé 2 minutos y serví."
+   ]
+  },
+  {
+   "id": "des-21",
+   "tipo": "desayuno",
+   "nombre": "Quinoa con banana y canela",
+   "tiempo": 18,
+   "tags": [
+    "economico",
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Quinoa",
+     "cantidad": 55,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Agua",
+     "cantidad": 150,
+     "unidad": "ml",
+     "categoria": "almacen",
+     "comprar": false
+    },
+    {
+     "nombre": "Banana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Canela",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Lavá la quinoa y cocinala con el agua 14 minutos hasta que absorba todo.",
+    "Serví con la banana en rodajas, canela y miel."
+   ]
+  },
+  {
+   "id": "des-22",
+   "tipo": "desayuno",
+   "nombre": "Shakshuka de huevos en tomate",
+   "tiempo": 20,
+   "tags": [
+    "proteico",
+    "equilibrado",
+    "economico"
+   ],
+   "tipos": [
+    "mediterranea",
+    "casera",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Tomate triturado",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá cebolla y morrón con el aceite y el pimentón.",
+    "Sumá el tomate y cociná 8 minutos hasta que espese.",
+    "Hacé dos huecos, cascá los huevos y tapá hasta que cuajen."
+   ]
+  },
+  {
+   "id": "des-23",
+   "tipo": "desayuno",
+   "nombre": "Bowl de arroz con atún, palta y soja",
+   "tiempo": 15,
+   "tags": [
+    "proteico",
+    "equilibrado",
+    "rapido"
+   ],
+   "tipos": [
+    "asiatica",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Arroz",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Atún al natural",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "mariscos"
+     ]
+    },
+    {
+     "nombre": "Palta",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pepino",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla de verdeo",
+     "cantidad": 20,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Salsa de soja",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "gluten"
+     ]
+    }
+   ],
+   "pasos": [
+    "Cociná el arroz y dejalo enfriar un poco.",
+    "Cortá la palta y el pepino en cubos.",
+    "Armá el bowl con arroz, atún escurrido, verduras, verdeo y salsa de soja."
+   ]
+  },
+  {
+   "id": "des-24",
+   "tipo": "desayuno",
+   "nombre": "Yogur con pepino y pan pita",
+   "tiempo": 8,
+   "tags": [
+    "rapido",
+    "liviano",
+    "proteico"
+   ],
+   "tipos": [
+    "mediterranea",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Yogur natural",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Pepino",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pan pita",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rallá el pepino y mezclalo con el yogur, el aceite y el orégano.",
+    "Salpimentá y serví con el pan pita tostado en triángulos."
+   ]
+  },
+  {
+   "id": "des-25",
+   "tipo": "desayuno",
+   "nombre": "Tofu revuelto con morrón y jengibre",
+   "tiempo": 12,
+   "tags": [
+    "proteico",
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "asiatica",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Tofu",
+     "cantidad": 120,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla de verdeo",
+     "cantidad": 20,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Jengibre",
+     "cantidad": 6,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Desmenuzá el tofu con las manos.",
+    "Saltealo con el aceite, el morrón en cubos y el jengibre rallado 5 minutos.",
+    "Terminá con el verdeo y unas gotas de limón."
+   ]
+  },
+  {
+   "id": "des-26",
+   "tipo": "desayuno",
+   "nombre": "Ensalada de frutas cítrica",
+   "tiempo": 8,
+   "tags": [
+    "liviano",
+    "rapido",
+    "economico"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Manzana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Banana",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Naranja",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá la manzana, la banana y la naranja en cubos.",
+    "Mezclá con el jugo de limón y la miel y serví bien fría."
+   ]
+  },
+  {
+   "id": "alm-01",
+   "tipo": "almuerzo",
+   "nombre": "Milanesa de carne con puré",
+   "tiempo": 40,
+   "tags": [
+    "equilibrado",
+    "economico"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Carne para milanesa",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Pan rallado",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 250,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Leche entera",
+     "cantidad": 40,
+     "unidad": "ml",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Manteca",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 2,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Herví las papas 15 minutos y hacé el puré con la leche, la manteca y sal.",
+    "Pasá la carne por huevo batido y luego por pan rallado.",
+    "Freí o cociná en horno fuerte con aceite, 4 minutos por lado.",
+    "Serví la milanesa con el puré."
+   ]
+  },
+  {
+   "id": "alm-02",
+   "tipo": "almuerzo",
+   "nombre": "Pollo al horno con papas y zanahoria",
+   "tiempo": 45,
+   "tags": [
+    "proteico",
+    "economico",
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pollo (pata muslo)",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 2,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá papa y zanahoria en gajos y la cebolla en cuartos.",
+    "Poné todo en una asadera con el pollo, aceite, limón, orégano y pimentón.",
+    "Horneá 40 minutos a 200 °C dando vuelta el pollo a mitad de cocción."
+   ],
+   "tip": "Rinde para el día siguiente: guardá la mitad en vianda."
+  },
+  {
+   "id": "alm-03",
+   "tipo": "almuerzo",
+   "nombre": "Guiso de lentejas con chorizo",
+   "tiempo": 50,
+   "tags": [
+    "economico",
+    "mealprep",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Lentejas secas",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Chorizo",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "cerdo"
+     ]
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate triturado",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá cebolla, morrón y chorizo en rodajas con el aceite.",
+    "Sumá las lentejas, la papa y zanahoria en cubos, el tomate y cubrí con agua.",
+    "Cociná a fuego bajo 35 minutos hasta que las lentejas estén tiernas."
+   ]
+  },
+  {
+   "id": "alm-04",
+   "tipo": "almuerzo",
+   "nombre": "Ensalada de garbanzos, tomate y pepino",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "liviano",
+    "economico",
+    "mealprep"
+   ],
+   "tipos": [
+    "mediterranea",
+    "vegetariana",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Garbanzos cocidos (lata)",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pepino",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Perejil",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 2,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Escurrí y enjuagá los garbanzos.",
+    "Cortá el tomate, el pepino y la cebolla en cubos chicos.",
+    "Mezclá todo con perejil, aceite, limón, sal y pimienta."
+   ]
+  },
+  {
+   "id": "alm-05",
+   "tipo": "almuerzo",
+   "nombre": "Wok de pollo y verduras con arroz",
+   "tiempo": 25,
+   "tags": [
+    "rapido",
+    "proteico",
+    "mealprep",
+    "equilibrado"
+   ],
+   "tipos": [
+    "asiatica",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Arroz",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Repollo",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Salsa de soja",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Jengibre",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cociná el arroz y reservá.",
+    "Cortá el pollo en tiras y saltealo fuerte 3 minutos con el aceite y el ajo.",
+    "Sumá las verduras en tiras y el jengibre, salteá 4 minutos.",
+    "Agregá la salsa de soja y serví sobre el arroz."
+   ]
+  },
+  {
+   "id": "alm-06",
+   "tipo": "almuerzo",
+   "nombre": "Tarta de espinaca y queso",
+   "tiempo": 45,
+   "tags": [
+    "economico",
+    "mealprep",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Masa para tarta",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten",
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Espinaca",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Nuez moscada",
+     "cantidad": 0.25,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá la cebolla, sumá la espinaca hasta que se ablande y dejá enfriar.",
+    "Mezclá con el queso, los huevos batidos y la nuez moscada.",
+    "Rellená la masa y horneá 25 minutos a 180 °C."
+   ]
+  },
+  {
+   "id": "alm-07",
+   "tipo": "almuerzo",
+   "nombre": "Ensalada César con pollo",
+   "tiempo": 15,
+   "tags": [
+    "proteico",
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "casera",
+    "mediterranea"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pan",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Queso parmesano",
+     "cantidad": 20,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Mostaza",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá el pan en cubos y tostalos para los crutones.",
+    "Grillá el pollo con sal y pimienta y cortalo en tiras.",
+    "Emulsioná aceite, limón, mostaza y ajo rallado.",
+    "Armá la ensalada con lechuga, pollo, crutones y parmesano."
+   ]
+  },
+  {
+   "id": "alm-08",
+   "tipo": "almuerzo",
+   "nombre": "Arroz con pollo al curry",
+   "tiempo": 30,
+   "tags": [
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "asiatica",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pollo (pata muslo)",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Arroz",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Leche de coco",
+     "cantidad": 100,
+     "unidad": "ml",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Curry",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Arvejas",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Dorá el pollo en cubos con el aceite y reservá.",
+    "Rehogá la cebolla, sumá el curry, la leche de coco, zanahoria y arvejas.",
+    "Volvé a poner el pollo y cociná 15 minutos a fuego bajo.",
+    "Serví sobre el arroz blanco."
+   ]
+  },
+  {
+   "id": "alm-09",
+   "tipo": "almuerzo",
+   "nombre": "Bowl de quinoa con huevo y palta",
+   "tiempo": 20,
+   "tags": [
+    "proteico",
+    "equilibrado",
+    "liviano",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Quinoa",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Palta",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Espinaca",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Cociná la quinoa 15 minutos y dejá enfriar un poco.",
+    "Herví los huevos 7 minutos para que queden con yema blanda.",
+    "Armá el bowl con quinoa, espinaca, tomate, palta y los huevos en mitades.",
+    "Aliñá con aceite, limón y sal."
+   ]
+  },
+  {
+   "id": "alm-10",
+   "tipo": "almuerzo",
+   "nombre": "Sándwich de milanesa de pollo",
+   "tiempo": 30,
+   "tags": [
+    "economico",
+    "proteico"
+   ],
+   "tipos": [
+    "argentina",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 120,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Pan",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Pan rallado",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Mayonesa",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "huevo"
+     ]
+    }
+   ],
+   "pasos": [
+    "Aplaná la pechuga, pasala por huevo y pan rallado y cociná 3 minutos por lado.",
+    "Armá el sándwich con mayonesa, lechuga y tomate.",
+    "Cortalo al medio y serví."
+   ]
+  },
+  {
+   "id": "alm-11",
+   "tipo": "almuerzo",
+   "nombre": "Fideos con tuco",
+   "tiempo": 30,
+   "tags": [
+    "economico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Fideos",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Carne picada",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Tomate triturado",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá cebolla y ajo, sumá la carne y dorá bien.",
+    "Agregá el tomate, orégano y sal; cociná 15 minutos a fuego bajo.",
+    "Herví los fideos al dente y mezclá con la salsa."
+   ]
+  },
+  {
+   "id": "alm-12",
+   "tipo": "almuerzo",
+   "nombre": "Salteado de tofu y verduras con fideos de arroz",
+   "tiempo": 25,
+   "tags": [
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "asiatica",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Tofu",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Fideos de arroz",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Repollo",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Jengibre",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Hidratá los fideos de arroz 5 minutos en agua caliente y escurrí.",
+    "Dorá el tofu en cubos con el aceite hasta que esté crocante.",
+    "Sumá las verduras en tiras y el jengibre, salteá 4 minutos.",
+    "Incorporá los fideos y terminá con limón y sal."
+   ]
+  },
+  {
+   "id": "alm-13",
+   "tipo": "almuerzo",
+   "nombre": "Ensalada de atún, arroz y huevo",
+   "tiempo": 20,
+   "tags": [
+    "proteico",
+    "economico",
+    "rapido",
+    "mealprep",
+    "liviano"
+   ],
+   "tipos": [
+    "casera",
+    "mediterranea"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Atún al natural",
+     "cantidad": 120,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "mariscos"
+     ]
+    },
+    {
+     "nombre": "Arroz",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Cociná el arroz y herví el huevo 8 minutos.",
+    "Mezclá el arroz tibio con el atún escurrido y el tomate en cubos.",
+    "Sumá el huevo picado y aliñá con aceite, limón y sal."
+   ]
+  },
+  {
+   "id": "alm-14",
+   "tipo": "almuerzo",
+   "nombre": "Pizza casera de muzzarella",
+   "tiempo": 30,
+   "tags": [
+    "economico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Masa para pizza",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten",
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Salsa de tomate",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Queso muzzarella",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Estirá la masa en una asadera aceitada.",
+    "Pincelá con la salsa, cubrí con muzzarella y orégano.",
+    "Horneá 12-15 minutos a 220 °C hasta que la masa esté dorada."
+   ]
+  },
+  {
+   "id": "alm-15",
+   "tipo": "almuerzo",
+   "nombre": "Bife a la plancha con ensalada mixta",
+   "tiempo": 15,
+   "tags": [
+    "proteico",
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "casera",
+    "argentina",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Bife de carne",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Calentá bien la plancha y cociná el bife 3 minutos por lado.",
+    "Armá la ensalada con lechuga, tomate y cebolla.",
+    "Aliñá con aceite y limón y serví el bife encima."
+   ]
+  },
+  {
+   "id": "alm-16",
+   "tipo": "almuerzo",
+   "nombre": "Wrap de pollo, lechuga y tomate",
+   "tiempo": 15,
+   "tags": [
+    "rapido",
+    "liviano"
+   ],
+   "tipos": [
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Tortillas de trigo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 120,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Mayonesa",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "huevo"
+     ]
+    }
+   ],
+   "pasos": [
+    "Cortá el pollo en tiras y saltealo 5 minutos.",
+    "Calentá la tortilla 30 segundos por lado.",
+    "Rellená con mayonesa, lechuga, tomate y pollo y enrollá."
+   ]
+  },
+  {
+   "id": "alm-17",
+   "tipo": "almuerzo",
+   "nombre": "Curry de garbanzos y espinaca",
+   "tiempo": 25,
+   "tags": [
+    "economico",
+    "liviano",
+    "mealprep"
+   ],
+   "tipos": [
+    "asiatica",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Garbanzos cocidos (lata)",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Espinaca",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate triturado",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Leche de coco",
+     "cantidad": 80,
+     "unidad": "ml",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Curry",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Arroz",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá la cebolla con el curry y el aceite.",
+    "Sumá el tomate, la leche de coco y los garbanzos; cociná 10 minutos.",
+    "Agregá la espinaca hasta que se ablande y serví con el arroz."
+   ]
+  },
+  {
+   "id": "alm-18",
+   "tipo": "almuerzo",
+   "nombre": "Tortilla de papas y cebolla",
+   "tiempo": 30,
+   "tags": [
+    "economico",
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "argentina",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Papa",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 3,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 3,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá la papa en dados y la cebolla en juliana; cocinalas en sartén con el aceite 12 minutos.",
+    "Batí los huevos con sal y mezclá con las papas.",
+    "Volcá en la sartén y cociná 4 minutos por lado hasta que esté dorada."
+   ]
+  },
+  {
+   "id": "alm-19",
+   "tipo": "almuerzo",
+   "nombre": "Pasta con pesto de albahaca",
+   "tiempo": 20,
+   "tags": [
+    "rapido",
+    "equilibrado"
+   ],
+   "tipos": [
+    "mediterranea",
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Fideos",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Albahaca",
+     "cantidad": 20,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 2,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Queso parmesano",
+     "cantidad": 20,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Nueces",
+     "cantidad": 15,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "frutos_secos"
+     ]
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Procesá albahaca, aceite, parmesano, nueces y ajo hasta obtener una pasta.",
+    "Herví los fideos al dente y reservá un poco del agua de cocción.",
+    "Mezclá la pasta con el pesto y el tomate en cubos, aflojando con el agua reservada."
+   ]
+  },
+  {
+   "id": "alm-20",
+   "tipo": "almuerzo",
+   "nombre": "Pollo al limón con brócoli y arroz integral",
+   "tiempo": 30,
+   "tags": [
+    "proteico",
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Brócoli",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Arroz integral",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cociná el arroz integral 25 minutos.",
+    "Grillá la pechuga con ajo y limón, 5 minutos por lado.",
+    "Herví el brócoli 4 minutos y saltealo con el aceite.",
+    "Serví todo junto."
+   ]
+  },
+  {
+   "id": "alm-21",
+   "tipo": "almuerzo",
+   "nombre": "Sopa de verduras con fideos",
+   "tiempo": 30,
+   "tags": [
+    "economico",
+    "liviano"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Zapallo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Apio",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Fideos",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Caldo de verduras (cubito)",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá todas las verduras en cubos y rehogalas 3 minutos con el aceite.",
+    "Cubrí con agua, sumá el cubito y cociná 15 minutos.",
+    "Agregá los fideos y cociná 6 minutos más."
+   ]
+  },
+  {
+   "id": "alm-22",
+   "tipo": "almuerzo",
+   "nombre": "Hummus con bastones de verduras y pan pita",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "liviano",
+    "economico"
+   ],
+   "tipos": [
+    "mediterranea",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Garbanzos cocidos (lata)",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 2,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pan pita",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Apio",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Procesá los garbanzos con aceite, limón, ajo y un poco de agua hasta que quede cremoso.",
+    "Serví el hummus con los bastones de zanahoria y apio.",
+    "Acompañá con el pan pita cortado en triángulos."
+   ]
+  },
+  {
+   "id": "alm-23",
+   "tipo": "almuerzo",
+   "nombre": "Ensalada de pollo, rúcula y parmesano",
+   "tiempo": 15,
+   "tags": [
+    "proteico",
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "mediterranea",
+    "casera",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Rúcula",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Queso parmesano",
+     "cantidad": 15,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Salteá o grillá el pollo en tiras con sal y pimienta.",
+    "Armá la ensalada con rúcula y tomate.",
+    "Sumá el pollo, las escamas de parmesano y aliñá con aceite y limón."
+   ]
+  },
+  {
+   "id": "alm-24",
+   "tipo": "almuerzo",
+   "nombre": "Salteado de carne y brócoli",
+   "tiempo": 20,
+   "tags": [
+    "proteico",
+    "rapido"
+   ],
+   "tipos": [
+    "casera",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Bife de carne",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Brócoli",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Jengibre",
+     "cantidad": 8,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Cortá la carne en tiras y salteala fuerte 3 minutos con el aceite.",
+    "Sumá el brócoli en ramilletes, el morrón, ajo y jengibre; cociná 5 minutos.",
+    "Terminá con el limón y sal."
+   ]
+  },
+  {
+   "id": "cen-01",
+   "tipo": "cena",
+   "nombre": "Ensalada de pollo con palta y huevo",
+   "tiempo": 15,
+   "tags": [
+    "proteico",
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "casera",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Palta",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Grillá el pollo y herví el huevo 7 minutos.",
+    "Armá la ensalada con lechuga, tomate y palta.",
+    "Sumá el pollo en tiras y el huevo en mitades; aliñá con aceite y limón."
+   ]
+  },
+  {
+   "id": "cen-02",
+   "tipo": "cena",
+   "nombre": "Revuelto de zapallitos con huevo",
+   "tiempo": 15,
+   "tags": [
+    "liviano",
+    "rapido",
+    "economico"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Zapallito",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá los zapallitos en cubos y saltealos con la cebolla 5 minutos.",
+    "Sumá los huevos batidos y revolvé hasta que cuajen.",
+    "Salpimentá y serví."
+   ]
+  },
+  {
+   "id": "cen-03",
+   "tipo": "cena",
+   "nombre": "Sopa de zapallo y jengibre",
+   "tiempo": 30,
+   "tags": [
+    "liviano",
+    "economico"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Zapallo",
+     "cantidad": 300,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Jengibre",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Caldo de verduras (cubito)",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá la cebolla y el jengibre rallado con el aceite.",
+    "Sumá el zapallo en cubos y el caldo; cubrí con agua y cociná 20 minutos.",
+    "Procesá hasta que quede cremosa y ajustá la sal."
+   ]
+  },
+  {
+   "id": "cen-04",
+   "tipo": "cena",
+   "nombre": "Berenjenas al horno con tomate y queso",
+   "tiempo": 35,
+   "tags": [
+    "liviano",
+    "equilibrado"
+   ],
+   "tipos": [
+    "mediterranea",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Berenjena",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Queso muzzarella",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá la berenjena en rodajas y la tomate en rodajas.",
+    "Acomodá en una asadera alternando berenjena y tomate; salá, agregá aceite y orégano.",
+    "Horneá 20 minutos a 200 °C, sumá el queso y gratiná 8 minutos más."
+   ]
+  },
+  {
+   "id": "cen-05",
+   "tipo": "cena",
+   "nombre": "Tortilla de espinaca y queso",
+   "tiempo": 15,
+   "tags": [
+    "rapido",
+    "proteico",
+    "liviano"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Espinaca",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Salteá la espinaca 2 minutos y escurrí el exceso de agua.",
+    "Mezclá con los huevos batidos y el queso en cubos.",
+    "Cociná en sartén 3 minutos por lado."
+   ]
+  },
+  {
+   "id": "cen-06",
+   "tipo": "cena",
+   "nombre": "Salteado de champiñones y verduras",
+   "tiempo": 20,
+   "tags": [
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "asiatica",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Champiñones",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Salsa de soja",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Filetea los champiñones y cortá el morrón y la cebolla en tiras.",
+    "Salteá todo con el aceite y el ajo a fuego fuerte 6 minutos.",
+    "Terminá con la salsa de soja y serví."
+   ]
+  },
+  {
+   "id": "cen-07",
+   "tipo": "cena",
+   "nombre": "Merluza al horno con verduras",
+   "tiempo": 30,
+   "tags": [
+    "proteico",
+    "liviano",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Merluza",
+     "cantidad": 180,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "mariscos"
+     ]
+    },
+    {
+     "nombre": "Zapallo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá el zapallo y la cebolla finos y ponelos en una asadera.",
+    "Apoyá la merluza arriba, condimentá con limón, pimentón, sal y aceite.",
+    "Horneá 20 minutos a 200 °C."
+   ]
+  },
+  {
+   "id": "cen-08",
+   "tipo": "cena",
+   "nombre": "Tacos de carne con palta",
+   "tiempo": 20,
+   "tags": [
+    "proteico",
+    "equilibrado",
+    "rapido"
+   ],
+   "tipos": [
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Carne picada",
+     "cantidad": 120,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Tortillas de maíz",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "panaderia"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Palta",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Dorá la carne con pimentón, sal y pimienta.",
+    "Calentá las tortillas en sartén seca 30 segundos por lado.",
+    "Rellená con carne, lechuga, tomate y palta pisada con limón."
+   ]
+  },
+  {
+   "id": "cen-09",
+   "tipo": "cena",
+   "nombre": "Pollo al horno con limón y ensalada",
+   "tiempo": 40,
+   "tags": [
+    "proteico",
+    "liviano",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "bajocarbo",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pollo (pata muslo)",
+     "cantidad": 180,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Condimentá el pollo con limón, sal, pimienta y aceite.",
+    "Horneá 35 minutos a 200 °C.",
+    "Serví con la ensalada de lechuga, tomate y cebolla."
+   ]
+  },
+  {
+   "id": "cen-10",
+   "tipo": "cena",
+   "nombre": "Milanesa de berenjena con ensalada",
+   "tiempo": 30,
+   "tags": [
+    "economico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "vegetariana",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Berenjena",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pan rallado",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 2,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá la berenjena en rodajas, pasala por huevo y pan rallado.",
+    "Horneá 10 minutos por lado a 200 °C con un hilo de aceite.",
+    "Serví con queso fresco y la ensalada de tomate y lechuga."
+   ]
+  },
+  {
+   "id": "cen-11",
+   "tipo": "cena",
+   "nombre": "Risotto de hongos",
+   "tiempo": 35,
+   "tags": [
+    "equilibrado"
+   ],
+   "tipos": [
+    "mediterranea",
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Arroz",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Champiñones",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Caldo de verduras (cubito)",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Queso parmesano",
+     "cantidad": 20,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Manteca",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Salteá los champiñones en láminas con el aceite y reservá.",
+    "Rehogá la cebolla, sumá el arroz y tostalo 1 minuto.",
+    "Agregá caldo caliente de a poco revolviendo, 18 minutos, hasta que esté cremoso.",
+    "Integrá los hongos, la manteca y el parmesano."
+   ]
+  },
+  {
+   "id": "cen-12",
+   "tipo": "cena",
+   "nombre": "Cazuela de pollo y verduras",
+   "tiempo": 45,
+   "tags": [
+    "economico",
+    "mealprep",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pollo (pata muslo)",
+     "cantidad": 180,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate triturado",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Dorá el pollo con el aceite y reservá.",
+    "Rehogá cebolla y morrón, sumá tomate, papa y zanahoria en cubos.",
+    "Volvé a poner el pollo, cubrí con agua y cociná 30 minutos a fuego bajo."
+   ]
+  },
+  {
+   "id": "cen-13",
+   "tipo": "cena",
+   "nombre": "Ensalada caprese con pollo",
+   "tiempo": 15,
+   "tags": [
+    "liviano",
+    "proteico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "mediterranea",
+    "casera",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Tomate",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Queso muzzarella",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Albahaca",
+     "cantidad": 15,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 120,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Grillá el pollo con sal y pimienta y cortalo en tiras.",
+    "Alterná rodajas de tomate y muzzarella en el plato.",
+    "Sumá el pollo, albahaca fresca y aceite de oliva."
+   ]
+  },
+  {
+   "id": "cen-14",
+   "tipo": "cena",
+   "nombre": "Hamburguesas caseras con ensalada",
+   "tiempo": 25,
+   "tags": [
+    "economico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Carne picada",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Pan rallado",
+     "cantidad": 15,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Mezclá la carne con el huevo, pan rallado, media cebolla rallada y sal.",
+    "Formá las hamburguesas y cocinalas 4 minutos por lado.",
+    "Serví con la ensalada de lechuga y tomate."
+   ]
+  },
+  {
+   "id": "cen-15",
+   "tipo": "cena",
+   "nombre": "Omelette de jamón y queso",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "proteico"
+   ],
+   "tipos": [
+    "casera",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Jamón cocido",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "cerdo"
+     ]
+    },
+    {
+     "nombre": "Queso muzzarella",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Batí los huevos y volcalos en la sartén con el aceite.",
+    "Rellená con jamón y queso y doblá a la mitad.",
+    "Cociná 1 minuto más y serví."
+   ]
+  },
+  {
+   "id": "cen-16",
+   "tipo": "cena",
+   "nombre": "Sopa de lentejas y verduras",
+   "tiempo": 40,
+   "tags": [
+    "economico",
+    "liviano",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Lentejas secas",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Apio",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá cebolla, zanahoria y apio picados con el aceite y el pimentón.",
+    "Sumá las lentejas, la papa en cubos y cubrí con agua.",
+    "Cociná 30 minutos hasta que esté todo tierno."
+   ]
+  },
+  {
+   "id": "cen-17",
+   "tipo": "cena",
+   "nombre": "Ensalada de rúcula, tomate y huevo duro",
+   "tiempo": 12,
+   "tags": [
+    "liviano",
+    "rapido",
+    "proteico"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo",
+    "mediterranea"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Rúcula",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Herví los huevos 9 minutos y pasalos por agua fría.",
+    "Armá la ensalada con rúcula y tomate.",
+    "Sumá el huevo en mitades y aliñá con aceite, limón y sal."
+   ]
+  },
+  {
+   "id": "cen-18",
+   "tipo": "cena",
+   "nombre": "Pasta con salsa de tomate y albahaca",
+   "tiempo": 25,
+   "tags": [
+    "economico",
+    "rapido"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "mediterranea"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Fideos",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Tomate triturado",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Albahaca",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá cebolla y ajo en el aceite, sumá el tomate y cociná 12 minutos.",
+    "Herví los fideos al dente.",
+    "Mezclá, sumá la albahaca fresca y serví."
+   ]
+  },
+  {
+   "id": "cen-19",
+   "tipo": "cena",
+   "nombre": "Tofu salteado con brócoli",
+   "tiempo": 20,
+   "tags": [
+    "proteico",
+    "liviano",
+    "rapido"
+   ],
+   "tipos": [
+    "asiatica",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Tofu",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Brócoli",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Jengibre",
+     "cantidad": 8,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Salsa de soja",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Prensa el tofu, cortalo en cubos y doralo con el aceite.",
+    "Sumá el brócoli, el morrón y el jengibre; salteá 5 minutos.",
+    "Terminá con la salsa de soja y serví."
+   ]
+  },
+  {
+   "id": "cen-20",
+   "tipo": "cena",
+   "nombre": "Zapallitos rellenos de carne",
+   "tiempo": 45,
+   "tags": [
+    "equilibrado",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "argentina",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Zapallito",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Carne picada",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate triturado",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Queso muzzarella",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá los zapallitos al medio, vacialos y picá la pulpa.",
+    "Rehogá cebolla, carne y la pulpa; sumá el tomate y orégano y cociná 5 minutos.",
+    "Rellená los zapallitos, cubrí con muzzarella y horneá 20 minutos a 200 °C."
+   ]
+  },
+  {
+   "id": "cen-21",
+   "tipo": "cena",
+   "nombre": "Pollo grillado con puré de zapallo",
+   "tiempo": 35,
+   "tags": [
+    "proteico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Zapallo",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Leche entera",
+     "cantidad": 30,
+     "unidad": "ml",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Manteca",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Nuez moscada",
+     "cantidad": 0.25,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Herví el zapallo 15 minutos y hacé el puré con leche, manteca y nuez moscada.",
+    "Grillá la pechuga condimentada 5 minutos por lado.",
+    "Serví el pollo sobre el puré."
+   ]
+  },
+  {
+   "id": "cen-22",
+   "tipo": "cena",
+   "nombre": "Wrap de vegetales y hummus",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "liviano"
+   ],
+   "tipos": [
+    "vegetariana",
+    "mediterranea",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Tortillas de trigo",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Garbanzos cocidos (lata)",
+     "cantidad": 100,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Lechuga",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Procesá los garbanzos con aceite, limón y sal para hacer un hummus rápido.",
+    "Untá la tortilla, agregá la zanahoria rallada, lechuga y tomate.",
+    "Enrollá bien apretado y cortá al medio."
+   ]
+  },
+  {
+   "id": "cen-23",
+   "tipo": "cena",
+   "nombre": "Pollo teriyaki con arroz y brócoli",
+   "tiempo": 30,
+   "tags": [
+    "equilibrado",
+    "proteico"
+   ],
+   "tipos": [
+    "asiatica",
+    "casera"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pechuga de pollo",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Salsa de soja",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Miel",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Arroz",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Brócoli",
+     "cantidad": 120,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Jengibre",
+     "cantidad": 8,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cociná el arroz y herví el brócoli 4 minutos.",
+    "Dorá el pollo en cubos con el aceite.",
+    "Sumá salsa de soja, miel y jengibre; cociná 3 minutos hasta que glasee.",
+    "Serví con el arroz y el brócoli."
+   ]
+  },
+  {
+   "id": "cen-24",
+   "tipo": "cena",
+   "nombre": "Sopa de pollo y arroz",
+   "tiempo": 40,
+   "tags": [
+    "liviano",
+    "economico",
+    "mealprep"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pollo (pata muslo)",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Arroz",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Zanahoria",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Apio",
+     "cantidad": 30,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Caldo de verduras (cubito)",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "almacen"
+    },
+    {
+     "nombre": "Perejil",
+     "cantidad": 10,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Rehogá cebolla, zanahoria y apio con el aceite.",
+    "Sumá el pollo, el caldo y 1 litro de agua; cociná 20 minutos.",
+    "Agregá el arroz y cociná 12 minutos más; terminá con perejil."
+   ]
+  }
+ ]
+}
