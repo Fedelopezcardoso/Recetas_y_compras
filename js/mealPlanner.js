@@ -11,14 +11,21 @@
  *   filtrarRecetas(recetas, prefs) -> { desayuno: [], almuerzo: [], cena: [] }
  *   generatePlan(prefs, recetas) -> Promise<Plan>
  *   swapMeal(plan, dia, tipo, recetas) -> Promise<{ plan, cambiada }>
+ *   intercambiarComida(plan, diaA, diaB, tipo) -> { plan, cambiada }
  *   scaleIngredientes(receta, porciones) -> [{ nombre, cantidadEscalada, texto }]
  *   buildShoppingList(plan) -> [{ id, nombre, emoji, items:[{ key, nombre, texto }] }]
+ *   resumenHeladera(plan) -> [{ nombre, texto }]   (lo que ya tenés y no se compra)
+ *   enriquecerRecetas(recetas, nutricion) -> recetas con .nutricion { kcal, prot, carb, gras }
+ *   nutricionComida(receta, porciones) -> { kcal, prot, carb, gras }
+ *   nutricionDia(diaObj, porciones) -> { kcal, prot, carb, gras }
+ *   kcalDiaPromedio(plan) -> number                (por persona / porción)
  *   construirPrompt(prefs) -> string           (para el swap a LLM)
  *   planDesdeJSON(data, prefs) -> Plan          (valida/normaliza respuesta LLM)
  *
  * ESQUEMA DEL PLAN (lo que devuelve generatePlan y lo que debe devolver el LLM)
  * {
  *   id, creado, dias, enfoque, tipos: [], restricciones: [], evitar: [],
+ *   heladera: [],   // ingredientes que el usuario ya tiene en casa
  *   comensales: { adultos, ninos: [{edad}], porciones },
  *   menu: [ { dia: 1, comidas: { desayuno: <Receta>, almuerzo: <Receta>, cena: <Receta> } } ],
  *   avisos: []
@@ -28,7 +35,8 @@
  *   tags: ['economico'|'rapido'|'proteico'|'liviano'|'equilibrado'|'mealprep'],
  *   tipos: ['casera'|'argentina'|'mediterranea'|'asiatica'|'vegetariana'|'bajocarbo'],
  *   ingredientes: [{ nombre, cantidad, unidad, categoria, alergenos?: [], comprar?: false }],
- *   pasos: [ '...' ]
+ *   pasos: [ '...' ],
+ *   nutricion?: { kcal, prot, carb, gras }   // por 1 porción equivalente (lo agrega enriquecerRecetas)
  * }
  * `cantidad` es SIEMPRE la base por adulto (1 porción equivalente): se multiplica
  * por comensales.porciones al mostrar y al armar la lista de compras.
@@ -202,6 +210,12 @@ function puntaje(r, ctx) {
   if (r.tags.includes(ctx.enfoque)) p += 3;
   if (ctx.enfoque === 'rapido' && r.tiempo <= 30) p += 2;
   if (ctx.tiempoMax && r.tiempo <= ctx.tiempoMax) p += 1;
+  // Aprovechar lo que ya hay en la heladera: cuantos más ingredientes, mejor.
+  if (ctx.heladera && ctx.heladera.size) {
+    let enCasa = 0;
+    for (const ing of r.ingredientes || []) if (ctx.heladera.has(norm(ing.nombre))) enCasa += 1;
+    if (enCasa) p += Math.min(4, enCasa * 1.2);
+  }
   return p;
 }
 
@@ -266,6 +280,8 @@ export async function generatePlan(prefs, recetas) {
 
   const comensales = { adultos, ninos, porciones: porcionesEquivalentes({ adultos, ninos }) };
   const pool = filtrarRecetas(recetas, { restricciones, evitar });
+  // "Lo que tengo en la heladera": nombres exactos de ingredientes que el usuario ya tiene.
+  const heladera = [...new Set((Array.isArray(prefs.heladera) ? prefs.heladera : []).map((h) => String(h).trim()).filter(Boolean))];
 
   const faltan = COMIDAS.filter((c) => !pool[c].length);
   if (faltan.length) {
@@ -278,6 +294,7 @@ export async function generatePlan(prefs, recetas) {
     recientes: { desayuno: [], almuerzo: [], cena: [] },
     enfoque,
     tipos,
+    heladera: new Set(heladera.map(norm)),
   };
 
   const menu = [];
@@ -312,6 +329,7 @@ export async function generatePlan(prefs, recetas) {
     tipos,
     restricciones,
     evitar,
+    heladera,
     comensales,
     menu,
     avisos,
@@ -343,6 +361,7 @@ export async function swapMeal(plan, dia, tipo, recetas) {
     recientes: new Set(actual ? [actual.id] : []),
     enfoque: plan.enfoque,
     tipos: plan.tipos && plan.tipos.length ? plan.tipos : (actual && actual.tipos) || [],
+    heladera: heladeraSet(plan),
   };
 
   const nueva = elegir(candidatos, ctx);
@@ -379,8 +398,8 @@ function aBase(cantidad, unidad) {
   return cantidad;
 }
 
-/** Consolida ingredientes de todo el plan sumando repetidos por unidad. */
-export function buildShoppingList(plan) {
+/** Consolida TODOS los ingredientes del plan (sumando repetidos por unidad). */
+function consolidar(plan) {
   const porciones = plan.comensales.porciones;
   const mapa = new Map();
 
@@ -410,24 +429,170 @@ export function buildShoppingList(plan) {
       }
     }
   }
+  return mapa;
+}
 
+function textoItem(it) {
+  let texto = formatearCantidad(it.base, UNIDAD_BASE[it.familia]);
+  // "67 cda" no sirve para comprar: sumamos el equivalente en ml/l (1 cda ≈ 15 ml)
+  if (it.familia === 'cda' && it.base > 8) {
+    texto += ` (≈ ${formatearCantidad(it.base * 15, 'ml')})`;
+  }
+  return texto;
+}
+
+const heladeraSet = (plan) => new Set((plan.heladera || []).map(norm));
+
+/**
+ * Lista de compras consolidada y agrupada por categoría.
+ * Lo que está en `plan.heladera` (lo que el usuario ya tiene en casa) NO se incluye.
+ */
+export function buildShoppingList(plan) {
+  const enCasa = heladeraSet(plan);
   const grupos = CATEGORIAS.map((c) => ({ ...c, items: [] }));
-  for (const it of mapa.values()) {
+
+  for (const it of consolidar(plan).values()) {
+    if (enCasa.has(norm(it.nombre))) continue;
     const grupo = grupos.find((g) => g.id === it.categoria) || grupos[grupos.length - 1];
-    let texto = formatearCantidad(it.base, UNIDAD_BASE[it.familia]);
-    // "67 cda" no sirve para comprar: sumamos el equivalente en ml/l (1 cda ≈ 15 ml)
-    if (it.familia === 'cda' && it.base > 8) {
-      texto += ` (≈ ${formatearCantidad(it.base * 15, 'ml')})`;
-    }
     grupo.items.push({
       key: it.key,
       nombre: it.nombre,
-      texto,
+      texto: textoItem(it),
       veces: it.veces,
     });
   }
   for (const g of grupos) g.items.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   return grupos.filter((g) => g.items.length);
+}
+
+/** Lo que hay en la heladera y el plan usa: se muestra aparte y no se compra. */
+export function resumenHeladera(plan) {
+  const enCasa = heladeraSet(plan);
+  if (!enCasa.size) return [];
+  const out = [];
+  for (const it of consolidar(plan).values()) {
+    if (enCasa.has(norm(it.nombre))) {
+      out.push({ nombre: it.nombre, texto: textoItem(it), categoria: it.categoria });
+    }
+  }
+  return out.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+/** Intercambia la misma comida entre dos días (mover, sin perder el plan). */
+export function intercambiarComida(plan, diaA, diaB, tipo) {
+  if (!COMIDAS.includes(tipo) || diaA === diaB) return { plan, cambiada: false };
+  const a = plan.menu.find((d) => d.dia === diaA);
+  const b = plan.menu.find((d) => d.dia === diaB);
+  if (!a || !b) return { plan, cambiada: false };
+  const ra = a.comidas[tipo];
+  const rb = b.comidas[tipo];
+  if (!ra || !rb || ra.id === rb.id) return { plan, cambiada: false };
+  return {
+    plan: {
+      ...plan,
+      menu: plan.menu.map((d) => {
+        if (d.dia === diaA) return { ...d, comidas: { ...d.comidas, [tipo]: rb } };
+        if (d.dia === diaB) return { ...d, comidas: { ...d.comidas, [tipo]: ra } };
+        return d;
+      }),
+    },
+    cambiada: true,
+  };
+}
+
+/* ------------------------------------------------------------ nutrición */
+
+const PESO_POR_UNIDAD = 100; // fallback si el alimento no declara gUnidad
+const PESO_POR_CDA = 15;
+
+/** Acepta { alimentos: {...} } o el mapa directo; indexa por nombre normalizado. */
+function indexarNutricion(nutricion) {
+  const fuente = nutricion && nutricion.alimentos ? nutricion.alimentos : nutricion || {};
+  const idx = new Map();
+  for (const [nombre, datos] of Object.entries(fuente)) idx.set(norm(nombre), datos);
+  return idx;
+}
+
+function gramosDeIngrediente(ing, datos) {
+  switch (ing.unidad) {
+    case 'g': return ing.cantidad;
+    case 'kg': return ing.cantidad * 1000;
+    case 'ml': return ing.cantidad;
+    case 'l': return ing.cantidad * 1000;
+    case 'unidad': return ing.cantidad * ((datos && datos.gUnidad) || PESO_POR_UNIDAD);
+    case 'cda': return ing.cantidad * ((datos && datos.gCda) || PESO_POR_CDA);
+    default: return ing.cantidad;
+  }
+}
+
+/** Nutrición de una receta para 1 porción equivalente (las cantidades base). */
+export function calcularNutricion(receta, nutricion) {
+  const idx = nutricion instanceof Map ? nutricion : indexarNutricion(nutricion);
+  let kcal = 0; let prot = 0; let carb = 0; let gras = 0;
+  const faltantes = [];
+  for (const ing of receta.ingredientes || []) {
+    const datos = idx.get(norm(ing.nombre));
+    if (!datos) { faltantes.push(ing.nombre); continue; }
+    const c = gramosDeIngrediente(ing, datos) / 100;
+    kcal += (datos.kcal || 0) * c;
+    prot += (datos.prot || 0) * c;
+    carb += (datos.carb || 0) * c;
+    gras += (datos.gras || 0) * c;
+  }
+  return {
+    kcal: Math.round(kcal),
+    prot: Math.round(prot),
+    carb: Math.round(carb),
+    gras: Math.round(gras),
+    faltantes,
+  };
+}
+
+/** Devuelve una copia del banco con `.nutricion` (por porción) en cada receta. */
+export function enriquecerRecetas(recetas, nutricion) {
+  const idx = indexarNutricion(nutricion);
+  return recetas.map((r) => {
+    const { faltantes, ...nutricionReceta } = calcularNutricion(r, idx);
+    return { ...r, nutricion: nutricionReceta, _sinDatos: faltantes };
+  });
+}
+
+export function nutricionComida(receta, porciones) {
+  const n = receta && receta.nutricion;
+  if (!n) return null;
+  return {
+    kcal: Math.round(n.kcal * porciones),
+    prot: Math.round(n.prot * porciones),
+    carb: Math.round(n.carb * porciones),
+    gras: Math.round(n.gras * porciones),
+  };
+}
+
+/** Totales por persona (1 porción equivalente) de un día del plan. */
+export function nutricionDia(diaObj, porciones) {
+  let kcal = 0; let prot = 0; let carb = 0; let gras = 0;
+  let conDatos = false;
+  for (const tipo of COMIDAS) {
+    const r = diaObj.comidas[tipo];
+    const n = r && r.nutricion;
+    if (!n) continue;
+    conDatos = true;
+    kcal += n.kcal; prot += n.prot; carb += n.carb; gras += n.gras;
+  }
+  if (!conDatos) return null;
+  const p = porciones || 1;
+  return { kcal: Math.round(kcal), prot: Math.round(prot), carb: Math.round(carb), gras: Math.round(gras), totalPorciones: Math.round(kcal * p) };
+}
+
+/** Promedio de kcal por persona y por día del plan (para el resumen). */
+export function kcalDiaPromedio(plan) {
+  if (!plan || !plan.menu || !plan.menu.length) return null;
+  let suma = 0; let dias = 0;
+  for (const d of plan.menu) {
+    const n = nutricionDia(d);
+    if (n) { suma += n.kcal; dias += 1; }
+  }
+  return dias ? Math.round(suma / dias) : null;
 }
 
 /* ------------------------------------------------------- integración LLM */
@@ -453,6 +618,7 @@ export function construirPrompt(prefs) {
     `Parámetros: días=${clamp(prefs.dias ?? 5, 1, 14)}, enfoque=${prefs.enfoque || 'equilibrado'},`,
     `estilos=${(prefs.tipos || []).join(', ') || 'libre'}, restricciones=${(prefs.restricciones || []).join(', ') || 'ninguna'},`,
     `evitar=${(Array.isArray(prefs.evitar) ? prefs.evitar : String(prefs.evitar || '').split(',')).join(', ') || 'nada'},`,
+    `heladera (ya lo tengo en casa, priorizar)=${(prefs.heladera || []).join(', ') || 'nada'},`,
     `porciones equivalentes=${porciones}.`,
     'No repitas la misma receta en días consecutivos ni en la misma comida.',
   ].join('\n');
@@ -505,6 +671,7 @@ export function planDesdeJSON(data, prefs) {
     evitar: (Array.isArray(prefs.evitar) ? prefs.evitar : String(prefs.evitar || '').split(','))
       .map((t) => String(t).trim())
       .filter((t) => t.length >= 2),
+    heladera: (Array.isArray(prefs.heladera) ? prefs.heladera : []).map((h) => String(h).trim()).filter(Boolean),
     comensales,
     menu,
     avisos: ['Plan generado por IA: revisá ingredientes y alérgenos antes de comprar.'],

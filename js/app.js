@@ -2,21 +2,33 @@
  * app.js — UI del Meal Planner (wizard + resultados)
  * ==========================================================================*/
 import {
-  COMIDAS, NOMBRE_COMIDA, ETIQUETAS, TIPOS_COMIDA, RESTRICCIONES,
-  generatePlan, swapMeal, buildShoppingList, scaleIngredientes,
+  COMIDAS, NOMBRE_COMIDA, ETIQUETAS, TIPOS_COMIDA, RESTRICCIONES, CATEGORIAS,
+  generatePlan, swapMeal, intercambiarComida, buildShoppingList, resumenHeladera,
+  scaleIngredientes, enriquecerRecetas, nutricionComida, nutricionDia, kcalDiaPromedio,
   porcionesEquivalentes, porcionNino, rangoEdad, fmtNum,
 } from './mealPlanner.js';
 
 const LS_KEY = 'mealplanner.v1';
 const RECETAS_URL = './data/recipes.json';
+const NUTRICION_URL = './data/nutricion.json';
 const NS = 'http://www.w3.org/2000/svg';
 const PASOS = 5;
 
 let RECETAS = [];
+let NUTRICION = null;
+let INGREDIENTES = [];   // [{nombre, categoria}] para el picker de la heladera
 let estado = estadoInicial();
-let modal = null;      // { tipo:'receta', dia, comida } | { tipo:'nuevo' }
+let modal = null;        // { tipo:'receta', dia, comida } | { tipo:'nuevo' }
 let ultimoPasoRender = null;
 let toastTimer = null;
+let heladeraAbierta = false;
+
+const norm = (s) => String(s ?? '')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
 
 function estadoInicial() {
   return {
@@ -31,6 +43,7 @@ function estadoInicial() {
       tipos: ['mediterranea'], // la más sana: viene marcada por defecto
       restricciones: [],
       evitar: '',
+      heladera: [],            // "lo que tengo en la heladera": nombres de ingredientes
     },
     plan: null,
     checks: {},
@@ -68,6 +81,8 @@ function cargar() {
     if (!Array.isArray(estado.respuestas.ninos)) estado.respuestas.ninos = [];
     if (!Array.isArray(estado.respuestas.tipos)) estado.respuestas.tipos = [];
     if (!Array.isArray(estado.respuestas.restricciones)) estado.respuestas.restricciones = [];
+    if (!Array.isArray(estado.respuestas.heladera)) estado.respuestas.heladera = [];
+    if (estado.plan && !Array.isArray(estado.plan.heladera)) estado.plan.heladera = estado.respuestas.heladera.slice();
     estado.respuestas.hayNinos = estado.respuestas.ninos.length > 0;
     estado.respuestas.adultos = Math.min(12, Math.max(1, Number(estado.respuestas.adultos) || 2));
     estado.respuestas.dias = Math.min(14, Math.max(1, Number(estado.respuestas.dias) || 5));
@@ -413,7 +428,13 @@ function paso4() {
           </button>`;
       }).join('')}
     </div>
-    <p class="nota">${sel.length === 0 ? 'Sin selección: mezclamos todos los estilos.' : `Elegiste ${sel.length}: lo usamos como preferencia, no como filtro rígido.`}</p>`;
+    <p class="nota" id="tipos-nota">${textoNotaTipos(sel)}</p>`;
+}
+
+function textoNotaTipos(sel) {
+  return sel.length === 0
+    ? 'Sin selección: mezclamos todos los estilos.'
+    : `Elegiste ${sel.length}: lo usamos como preferencia, no como filtro rígido.`;
 }
 
 /* ------------------------------------------------------------- paso 5 */
@@ -440,7 +461,57 @@ function paso5() {
 
     <h3 class="sec-title">¿Qué ingredientes querés evitar?</h3>
     <textarea id="evitar" class="campo" rows="2" placeholder="Ej: cilantro, aceitunas, hígado" autocomplete="off" spellcheck="false">${esc(r.evitar)}</textarea>
-    <p class="hint">Separalos con comas. Si evitás un ingrediente, sacamos toda receta que lo use.</p>`;
+    <p class="hint">Separalos con comas. Si evitás un ingrediente, sacamos toda receta que lo use.</p>
+
+    ${htmlPickerHeladera()}`;
+}
+
+function htmlPickerHeladera() {
+  const r = estado.respuestas;
+  const sel = r.heladera || [];
+  const selNorm = new Set(sel.map(norm));
+
+  const bloques = CATEGORIAS.map((cat) => {
+    const items = INGREDIENTES.filter((i) => i.categoria === cat.id);
+    if (!items.length) return '';
+    return `
+      <div class="hcat">
+        <span class="hcat-nombre">${cat.emoji} ${esc(cat.nombre)}</span>
+        <div class="chips-wrap">
+          ${items.map((i) => {
+            const on = selNorm.has(norm(i.nombre));
+            return `<button class="chip chip--sm ${on ? 'is-on' : ''}" data-action="heladera-item" data-nombre="${esc(i.nombre)}" aria-pressed="${on}">${esc(i.nombre)}</button>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="heladera ${heladeraAbierta ? 'abierta' : ''}">
+      <button class="heladera-head" data-action="heladera-toggle" aria-expanded="${heladeraAbierta}">
+        <span class="heladera-ico" aria-hidden="true">🧊</span>
+        <span class="heladera-txt">
+          <b>Lo que tengo en la heladera</b>
+          <small>Lo que marques no entra en la lista de compras y lo priorizamos en el menú.</small>
+        </span>
+        <span class="heladera-count" id="heladera-count" ${sel.length ? '' : 'hidden'}>${sel.length}</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="heladera-body" id="heladera-body" ${heladeraAbierta ? '' : 'hidden'}>
+        <input id="heladera-buscar" class="campo campo--buscar" type="search" placeholder="Buscar ingrediente…" autocomplete="off" aria-label="Buscar ingrediente">
+        <div class="heladera-lista" id="heladera-chips">
+          ${bloques || '<p class="hint">Cargando ingredientes…</p>'}
+        </div>
+        <p class="hint" id="heladera-hint">${textoHeladeraHint()}</p>
+      </div>
+    </div>`;
+}
+
+function textoHeladeraHint() {
+  const n = (estado.respuestas.heladera || []).length;
+  return n === 0
+    ? 'Marcá lo que ya tenés: huevos, queso, tomate, arroz…'
+    : `Marcaste ${n} ingrediente${n === 1 ? '' : 's'}: no se compran.`;
 }
 
 /* ----------------------------------------------------------- resultados */
@@ -466,6 +537,7 @@ function htmlResultados() {
   const c = p.comensales;
   const enf = ETIQUETAS[p.enfoque] || ETIQUETAS.equilibrado;
   const pendientes = contarPendientes();
+  const kcalDia = kcalDiaPromedio(p);
   return `
     <div class="res-head">
       <div class="res-top">
@@ -479,6 +551,7 @@ function htmlResultados() {
         <span class="pill">👥 ${c.adultos} adulto${c.adultos === 1 ? '' : 's'}${c.ninos.length ? ` + ${c.ninos.length} niño${c.ninos.length === 1 ? '' : 's'}` : ''}</span>
         <span class="pill">🍽️ ${fmtNum(c.porciones)} porciones</span>
         <span class="pill">${enf.emoji} ${enf.nombre}</span>
+        ${kcalDia ? `<span class="pill pill--kcal" title="Promedio por persona, por día">🔥 ≈ ${kcalDia.toLocaleString('es-AR')} kcal/día</span>` : ''}
       </div>
     </div>
 
@@ -497,13 +570,20 @@ function htmlResultados() {
 function htmlMenu() {
   const p = estado.plan;
   const avisos = (p.avisos || []).map((a) => `<div class="aviso">⚠️ ${esc(a)}</div>`).join('');
-  const dias = p.menu.map((d) => `
+  const dias = p.menu.map((d) => {
+    const nd = nutricionDia(d);
+    return `
     <section class="dia">
-      <div class="dia-head"><h2>Día ${d.dia}</h2><span class="dia-line"></span></div>
+      <div class="dia-head">
+        <h2>Día ${d.dia}</h2>
+        ${nd ? `<span class="dia-kcal" title="Por persona">🔥 ${nd.kcal.toLocaleString('es-AR')} kcal</span>` : ''}
+        <span class="dia-line"></span>
+      </div>
       <div class="dia-grid">
         ${COMIDAS.map((tipo) => tarjetaComida(d, tipo)).join('')}
       </div>
-    </section>`).join('');
+    </section>`;
+  }).join('');
   return `${avisos}${dias}`;
 }
 
@@ -511,11 +591,12 @@ function tarjetaComida(dia, tipo) {
   const r = dia.comidas[tipo];
   const porciones = estado.plan.comensales.porciones;
   if (!r) return '';
+  const kcal = r.nutricion ? ` · 🔥 ${r.nutricion.kcal} kcal` : '';
   return `
     <button class="meal meal--${tipo}" data-action="abrir" data-dia="${dia.dia}" data-tipo="${tipo}" aria-label="${NOMBRE_COMIDA[tipo]} del día ${dia.dia}: ${esc(r.nombre)}">
       <span class="meal-top">
         <span class="meal-tipo meal-tipo--${tipo}">${NOMBRE_COMIDA[tipo]}</span>
-        <span class="meal-time">⏱ ${r.tiempo} min</span>
+        <span class="meal-time">⏱ ${r.tiempo} min${kcal}</span>
       </span>
       <span class="meal-nombre">${esc(r.nombre)}</span>
       <span class="meal-tags">
@@ -531,6 +612,7 @@ function tarjetaComida(dia, tipo) {
 function htmlLista() {
   const p = estado.plan;
   const grupos = buildShoppingList(p);
+  const enCasa = resumenHeladera(p);
   const ch = checksPlan();
   const pendientes = contarPendientes();
   const total = grupos.reduce((acc, g) => acc + g.items.length, 0);
@@ -539,6 +621,20 @@ function htmlLista() {
     <div class="lista-top">
       <span class="lista-falta" id="lista-falta">${pendientes === 0 ? '¡Listo! No falta nada 🎉' : `Faltan ${pendientes} de ${total} ítems`}</span>
     </div>
+
+    ${enCasa.length ? `
+      <section class="grupo grupo--heladera">
+        <h2 class="grupo-titulo"><span class="grupo-emoji">🧊</span>Lo que tenés en la heladera <span class="grupo-sub">no se compra</span></h2>
+        <ul class="items items--heladera">
+          ${enCasa.map((it) => `
+            <li class="item item--heladera">
+              <span class="item-nombre">${esc(it.nombre)}</span>
+              <span class="item-cant">${it.texto}</span>
+              <button class="item-tengo item-tengo--quitar" data-action="quitar-heladera" data-nombre="${esc(it.nombre)}" aria-label="Sacar ${esc(it.nombre)} de la heladera">✕</button>
+            </li>`).join('')}
+        </ul>
+      </section>` : ''}
+
     ${grupos.map((g) => `
       <section class="grupo">
         <h2 class="grupo-titulo"><span class="grupo-emoji">${g.emoji}</span>${esc(g.nombre)}</h2>
@@ -552,6 +648,7 @@ function htmlLista() {
                 </span>
                 <span class="item-nombre">${esc(it.nombre)}</span>
                 <span class="item-cant">${it.texto}</span>
+                <button class="item-tengo" data-action="a-heladera" data-nombre="${esc(it.nombre)}" aria-label="Ya lo tengo: ${esc(it.nombre)}" title="Ya lo tengo en la heladera">🧊</button>
               </li>`;
           }).join('')}
         </ul>
@@ -559,6 +656,7 @@ function htmlLista() {
 
     <div class="lista-acciones">
       <button class="btn btn--primary btn--block" data-action="copiar">📋 Copiar lista para WhatsApp</button>
+      ${navigator.share ? '<button class="btn btn--block" data-action="compartir">📤 Compartir lista</button>' : ''}
       <button class="btn btn--ghost btn--block" data-action="nuevo">↺ Empezar un plan nuevo</button>
     </div>`;
 }
@@ -584,6 +682,9 @@ function htmlModalReceta() {
   const r = diaObj.comidas[modal.comida];
   const porciones = p.comensales.porciones;
   const ings = scaleIngredientes(r, porciones);
+  const n = r.nutricion || null;
+  const total = nutricionComida(r, porciones);
+  const mismoDia = (otro) => otro && otro.id === r.id;
 
   return `
     <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(r.nombre)}">
@@ -594,7 +695,7 @@ function htmlModalReceta() {
           <div class="sheet-head-txt">
             <span class="meal-tipo meal-tipo--${modal.comida}">${NOMBRE_COMIDA[modal.comida]} · Día ${modal.dia}</span>
             <h2>${esc(r.nombre)}</h2>
-            <div class="sheet-meta">⏱ ${r.tiempo} min · 🍽️ ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}</div>
+            <div class="sheet-meta">⏱ ${r.tiempo} min · 🍽️ ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}${n ? ` · 🔥 ${n.kcal} kcal por porción` : ''}</div>
             <div class="meal-tags">
               ${(r.tags || []).map((t) => `<span class="tag">${ETIQUETAS[t] ? ETIQUETAS[t].emoji + ' ' + ETIQUETAS[t].nombre : esc(t)}</span>`).join('')}
             </div>
@@ -603,6 +704,25 @@ function htmlModalReceta() {
         </div>
 
         <div class="sheet-body">
+          ${n ? `
+            <div class="nutri">
+              <div class="nutri-grid">
+                <div class="nutri-item nutri-item--kcal"><b>${n.kcal}</b><small>kcal / porción</small></div>
+                <div class="nutri-item"><b>${n.prot} g</b><small>proteína</small></div>
+                <div class="nutri-item"><b>${n.carb} g</b><small>carbos</small></div>
+                <div class="nutri-item"><b>${n.gras} g</b><small>grasas</small></div>
+              </div>
+              <p class="nutri-nota">Total para ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}: ≈ ${total.kcal.toLocaleString('es-AR')} kcal · ${total.prot} g prot · ${total.carb} g carb · ${total.gras} g grasa</p>
+            </div>` : ''}
+
+          ${p.menu.length > 1 ? `
+            <div class="mover">
+              <span class="mover-label">Mover a otro día</span>
+              <div class="mover-dias">
+                ${p.menu.map((d) => `<button class="dia-chip ${d.dia === modal.dia ? 'is-on' : ''}" data-action="mover-dia" data-dia="${d.dia}" aria-label="Mover al día ${d.dia}" ${d.dia === modal.dia || mismoDia(d.comidas[modal.comida]) ? 'disabled' : ''}>${d.dia}</button>`).join('')}
+              </div>
+            </div>` : ''}
+
           <h4 class="sec-title">Ingredientes <small>para ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}</small></h4>
           <ul class="ings">
             ${ings.map((i) => `<li><span class="ing-nombre">${esc(i.nombre)}</span><span class="ing-cant">${i.texto}</span></li>`).join('')}
@@ -692,13 +812,26 @@ function onAppClick(ev) {
     case 'dias-mas': r.dias = Math.min(14, r.dias + 1); guardar(); render(); break;
 
     /* paso 3 */
-    case 'enfoque': r.enfoque = el.dataset.enfoque; guardar(); render(); break;
+    case 'enfoque':
+      r.enfoque = el.dataset.enfoque;
+      $$('.opcion').forEach((o) => {
+        const on = o.dataset.enfoque === r.enfoque;
+        o.classList.toggle('is-on', on);
+        o.setAttribute('aria-pressed', String(on));
+      });
+      guardar();
+      break;
 
     /* paso 4 */
     case 'tipo': {
       const t = el.dataset.tipo;
       r.tipos = r.tipos.includes(t) ? r.tipos.filter((x) => x !== t) : [...r.tipos, t];
-      guardar(); render();
+      const on = r.tipos.includes(t);
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', String(on));
+      const nota = $('#tipos-nota');
+      if (nota) nota.textContent = textoNotaTipos(r.tipos);
+      guardar();
       break;
     }
 
@@ -706,7 +839,28 @@ function onAppClick(ev) {
     case 'restr': {
       const k = el.dataset.restr;
       r.restricciones = r.restricciones.includes(k) ? r.restricciones.filter((x) => x !== k) : [...r.restricciones, k];
-      guardar(); render();
+      const on = r.restricciones.includes(k);
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', String(on));
+      guardar();
+      break;
+    }
+    case 'heladera-toggle': {
+      heladeraAbierta = !heladeraAbierta;
+      const caja = $('.heladera');
+      const body = $('#heladera-body');
+      if (caja) caja.classList.toggle('abierta', heladeraAbierta);
+      if (body) body.hidden = !heladeraAbierta;
+      el.setAttribute('aria-expanded', String(heladeraAbierta));
+      break;
+    }
+    case 'heladera-item': {
+      const nombre = el.dataset.nombre;
+      toggleHeladera(nombre);
+      const on = estado.respuestas.heladera.includes(nombre);
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', String(on));
+      actualizarContadorHeladera();
       break;
     }
 
@@ -715,8 +869,12 @@ function onAppClick(ev) {
     case 'abrir': modal = { tipo: 'receta', dia: Number(el.dataset.dia), comida: el.dataset.tipo }; renderModal(); break;
     case 'cerrar-modal': modal = null; renderModal(); break;
     case 'cambiar': cambiarComida(Number(el.dataset.dia), el.dataset.comida); break;
+    case 'mover-dia': moverComida(Number(el.dataset.dia)); break;
     case 'check': toggleCheck(el); break;
     case 'copiar': copiarLista(); break;
+    case 'compartir': compartirLista(); break;
+    case 'a-heladera': agregarAHeladera(el.dataset.nombre); break;
+    case 'quitar-heladera': quitarDeHeladera(el.dataset.nombre); break;
 
     /* nuevo plan */
     case 'nuevo': modal = { tipo: 'nuevo' }; renderModal(); break;
@@ -727,10 +885,12 @@ function onAppClick(ev) {
 }
 
 function onAppInput(ev) {
-  if (ev.target && ev.target.id === 'evitar') {
+  if (!ev.target) return;
+  if (ev.target.id === 'evitar') {
     estado.respuestas.evitar = ev.target.value;
     guardar();
   }
+  if (ev.target.id === 'heladera-buscar') filtrarHeladera(ev.target.value);
 }
 
 function onKeydown(ev) {
@@ -771,6 +931,80 @@ async function cambiarComida(dia, comida) {
   render();
   renderModal();
   toast('Receta cambiada 🔄');
+}
+
+/* ---- "Lo que tengo en la heladera" ---- */
+
+function toggleHeladera(nombre) {
+  const r = estado.respuestas;
+  r.heladera = r.heladera.includes(nombre) ? r.heladera.filter((x) => x !== nombre) : [...r.heladera, nombre];
+  if (estado.plan) estado.plan.heladera = r.heladera.slice();
+  guardar();
+}
+
+function actualizarContadorHeladera() {
+  const n = estado.respuestas.heladera.length;
+  const c = $('#heladera-count');
+  if (c) { c.textContent = String(n); c.hidden = n === 0; }
+  const hint = $('#heladera-hint');
+  if (hint) hint.textContent = textoHeladeraHint();
+}
+
+function filtrarHeladera(q) {
+  const t = norm(q);
+  const cont = $('#heladera-chips');
+  if (!cont) return;
+  $$('.hcat', cont).forEach((cat) => {
+    let visibles = 0;
+    $$('.chip', cat).forEach((chip) => {
+      const ok = !t || norm(chip.dataset.nombre).includes(t);
+      chip.hidden = !ok;
+      if (ok) visibles += 1;
+    });
+    cat.hidden = visibles === 0;
+  });
+}
+
+function agregarAHeladera(nombre) {
+  const r = estado.respuestas;
+  if (!r.heladera.includes(nombre)) r.heladera.push(nombre);
+  if (estado.plan) estado.plan.heladera = r.heladera.slice();
+  guardar();
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+  toast(`🧊 "${nombre}" no se compra: ya lo tenés`);
+}
+
+function quitarDeHeladera(nombre) {
+  const r = estado.respuestas;
+  r.heladera = r.heladera.filter((x) => x !== nombre);
+  if (estado.plan) estado.plan.heladera = r.heladera.slice();
+  guardar();
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+  toast(`"${nombre}" volvió a la lista de compras`);
+}
+
+/* ---- mover una comida a otro día ---- */
+
+function moverComida(diaDestino) {
+  if (!modal || modal.tipo !== 'receta') return;
+  const { plan, cambiada } = intercambiarComida(estado.plan, modal.dia, diaDestino, modal.comida);
+  if (!cambiada) { toast('Ese día ya tiene la misma receta.'); return; }
+  estado.plan = plan;
+  modal = { ...modal, dia: diaDestino };
+  guardar();
+  render();
+  renderModal();
+  toast(`${NOMBRE_COMIDA[modal.comida]} movido al día ${diaDestino} ⇄`);
+}
+
+async function compartirLista() {
+  try {
+    await navigator.share({ title: 'Lista de compras', text: textoWhatsApp() });
+  } catch (e) { /* el usuario canceló o no está disponible */ }
 }
 
 function toggleCheck(el) {
@@ -817,6 +1051,11 @@ function textoWhatsApp() {
     lineas.push('');
     lineas.push(`_(${todos.length - pendientes.length} ítems ya tachados no se incluyen)_`);
   }
+  const enCasa = resumenHeladera(p);
+  if (enCasa.length) {
+    lineas.push('');
+    lineas.push(`🧊 _Ya tengo en casa: ${enCasa.map((i) => i.nombre).join(', ')}_`);
+  }
   lineas.push('');
   lineas.push('_Armado con Meal Planner_');
   return lineas.join('\n');
@@ -847,8 +1086,10 @@ async function copiarLista() {
 
 function reiniciarPlan() {
   const checks = estado.checks;
+  const heladera = estado.respuestas.heladera.slice(); // lo que hay en casa sigue estando
   estado = estadoInicial();
   estado.checks = checks;
+  estado.respuestas.heladera = heladera;
   modal = null;
   ultimoPasoRender = null;
   guardar();
@@ -870,11 +1111,24 @@ async function init() {
   document.addEventListener('keydown', onKeydown);
 
   try {
-    const res = await fetch(RECETAS_URL, { cache: 'no-store' });
+    const [res, resNut] = await Promise.all([
+      fetch(RECETAS_URL, { cache: 'no-store' }),
+      fetch(NUTRICION_URL, { cache: 'no-store' }).catch(() => null),
+    ]);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    RECETAS = data.recetas || data;
-    if (!Array.isArray(RECETAS) || !RECETAS.length) throw new Error('Banco vacío');
+    const recetas = data.recetas || data;
+    if (!Array.isArray(recetas) || !recetas.length) throw new Error('Banco vacío');
+
+    // Nutrición opcional: si falta el archivo, la app funciona igual sin calorías.
+    let nutricion = null;
+    if (resNut && resNut.ok) {
+      try { nutricion = await resNut.json(); } catch (e) { nutricion = null; }
+    }
+    RECETAS = nutricion ? enriquecerRecetas(recetas, nutricion) : recetas;
+    NUTRICION = nutricion;
+    INGREDIENTES = listaDeIngredientes(recetas);
+    hidratarNutricionDelPlan();
   } catch (e) {
     app.innerHTML = `
       <main class="paso">
@@ -891,6 +1145,43 @@ async function init() {
   }
 
   render();
+  registrarServiceWorker();
+}
+
+/** Planes guardados antes de existir la tabla nutricional: se la agregamos al cargar. */
+function hidratarNutricionDelPlan() {
+  if (!estado.plan || !NUTRICION) return;
+  estado.plan.menu = estado.plan.menu.map((d) => {
+    const comidas = { ...d.comidas };
+    for (const c of COMIDAS) {
+      const r = comidas[c];
+      if (r && !r.nutricion) {
+        const [enr] = enriquecerRecetas([r], NUTRICION);
+        comidas[c] = enr;
+      }
+    }
+    return { ...d, comidas };
+  });
+}
+
+/** Ingredientes únicos del banco, ordenados por categoría, para el picker de la heladera. */
+function listaDeIngredientes(recetas) {
+  const vistos = new Map();
+  for (const r of recetas) {
+    for (const i of r.ingredientes || []) {
+      if (i.comprar === false) continue;
+      if (!vistos.has(i.nombre)) vistos.set(i.nombre, { nombre: i.nombre, categoria: i.categoria });
+    }
+  }
+  return [...vistos.values()];
+}
+
+/** PWA: offline después de la primera visita (en https o con ?sw=1 para probar en local). */
+function registrarServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const forzar = new URLSearchParams(location.search).has('sw');
+  if (location.protocol !== 'https:' && !forzar) return;
+  navigator.serviceWorker.register('./sw.js').catch(() => { /* sin SW la app sigue funcionando */ });
 }
 
 init();

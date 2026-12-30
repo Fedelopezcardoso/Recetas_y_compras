@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {
   porcionesEquivalentes, porcionNino, fmtNum, formatearCantidad, scaleIngredientes,
-  filtrarRecetas, generatePlan, swapMeal, buildShoppingList,
+  filtrarRecetas, generatePlan, swapMeal, buildShoppingList, resumenHeladera, intercambiarComida,
+  enriquecerRecetas, nutricionComida, nutricionDia, kcalDiaPromedio,
   construirPrompt, planDesdeJSON, RESTRICCIONES, COMIDAS, CATEGORIAS,
 } from '../js/mealPlanner.js';
 
@@ -250,6 +251,106 @@ await test('prompt y normalización de respuesta LLM', () => {
   assert.equal(plan.menu[0].comidas.cena.tipo, 'cena');
   assert.equal(plan.menu[0].comidas.cena.ingredientes[0].cantidad, 150);
   assert.throws(() => planDesdeJSON({ foo: 1 }, {}), /menu/);
+});
+
+/* -------------------------------------------------- v2: nutrición / heladera */
+const nutData = JSON.parse(fs.readFileSync(new URL('../data/nutricion.json', import.meta.url), 'utf8'));
+const CON_NUTRI = enriquecerRecetas(RECETAS, nutData);
+
+await test('nutrición: todas las recetas tienen datos y calorías razonables', () => {
+  const sin = CON_NUTRI.filter((r) => r._sinDatos.length);
+  assert.equal(sin.length, 0, 'faltan alimentos: ' + sin.slice(0, 3).map((r) => r.id + ':' + r._sinDatos).join(', '));
+  for (const r of CON_NUTRI) {
+    const k = r.nutricion.kcal;
+    assert.ok(k >= 150 && k <= 1100, `${r.id} ${r.nombre}: ${k} kcal por porción`);
+    assert.ok(r.nutricion.prot >= 0 && r.nutricion.carb >= 0 && r.nutricion.gras >= 0);
+    // coherencia energética: 4/4/9 kcal por gramo (±15%)
+    const aprox = r.nutricion.prot * 4 + r.nutricion.carb * 4 + r.nutricion.gras * 9;
+    assert.ok(Math.abs(aprox - k) <= k * 0.18, `${r.id}: macros ${aprox} vs kcal ${k}`);
+  }
+  const medias = {};
+  for (const t of ['desayuno', 'almuerzo', 'cena']) {
+    const rs = CON_NUTRI.filter((r) => r.tipo === t);
+    medias[t] = Math.round(rs.reduce((a, r) => a + r.nutricion.kcal, 0) / rs.length);
+  }
+  assert.ok(medias.desayuno > 300 && medias.desayuno < 550, 'desayuno medio: ' + medias.desayuno);
+  assert.ok(medias.almuerzo > 550 && medias.almuerzo < 850, 'almuerzo medio: ' + medias.almuerzo);
+  assert.ok(medias.cena > 400 && medias.cena < 700, 'cena media: ' + medias.cena);
+});
+
+await test('nutrición: escalado por porciones y totales por día', () => {
+  const r = CON_NUTRI.find((x) => x.id === 'des-01');
+  const doble = nutricionComida(r, 2);
+  assert.equal(doble.kcal, r.nutricion.kcal * 2);
+  const dia = { dia: 1, comidas: { desayuno: r, almuerzo: CON_NUTRI.find((x) => x.id === 'alm-04'), cena: CON_NUTRI.find((x) => x.id === 'cen-18') } };
+  const total = nutricionDia(dia, 2.5);
+  const suma = dia.comidas.desayuno.nutricion.kcal + dia.comidas.almuerzo.nutricion.kcal + dia.comidas.cena.nutricion.kcal;
+  assert.equal(total.kcal, suma);
+  assert.equal(total.totalPorciones, Math.round(suma * 2.5));
+  assert.equal(nutricionComida({ ...r, nutricion: undefined }, 2), null);
+});
+
+await test('nutrición: plan de 7 días con promedio diario plausible', async () => {
+  const plan = await generatePlan({ adultos: 2, ninos: [], dias: 7, enfoque: 'equilibrado', tipos: ['mediterranea'], restricciones: [], evitar: '' }, CON_NUTRI);
+  const prom = kcalDiaPromedio(plan);
+  assert.ok(prom >= 1300 && prom <= 2400, 'promedio kcal/día: ' + prom);
+  for (const d of plan.menu) {
+    const n = nutricionDia(d);
+    assert.ok(n.kcal >= 1000 && n.kcal <= 3000, `día ${d.dia}: ${n.kcal} kcal`);
+  }
+});
+
+await test('heladera: saca los ítems de la lista y los resume aparte', async () => {
+  const plan = await generatePlan({ adultos: 2, ninos: [], dias: 5, enfoque: 'equilibrado', tipos: [], restricciones: [], evitar: '', heladera: ['Huevo', 'Tomate'] }, RECETAS);
+  assert.deepEqual(plan.heladera, ['Huevo', 'Tomate']);
+  const flat = buildShoppingList(plan).flatMap((g) => g.items.map((i) => i.nombre));
+  assert.ok(!flat.includes('Huevo') && !flat.includes('Tomate'), 'siguen en la lista: ' + flat.filter((n) => /huevo|tomate/i.test(n)));
+  assert.ok(flat.includes('Tomate triturado'), 'no debe confundir Tomate con Tomate triturado');
+  const resumen = resumenHeladera(plan);
+  assert.equal(resumen.length, 2);
+  assert.ok(resumen.every((i) => /\d/.test(i.texto)), 'sin cantidades en el resumen');
+  // al sacarla de la heladera vuelve a la lista
+  const sin = buildShoppingList({ ...plan, heladera: [] }).flatMap((g) => g.items.map((i) => i.nombre));
+  assert.ok(sin.includes('Huevo') && sin.includes('Tomate'));
+});
+
+await test('heladera: el generador prioriza recetas que usan lo que ya tengo', async () => {
+  const base = { adultos: 2, ninos: [], dias: 4, enfoque: 'equilibrado', tipos: [], restricciones: [], evitar: '' };
+  const objetivo = ['Huevo', 'Queso muzzarella', 'Tomate', 'Pan', 'Lechuga'];
+  const cuenta = (plan) => plan.menu.flatMap((d) => COMIDAS.map((c) => d.comidas[c]))
+    .filter((r) => r.ingredientes.some((i) => objetivo.includes(i.nombre))).length;
+  let conHeladera = 0; let sinHeladera = 0;
+  const N = 12;
+  for (let i = 0; i < N; i++) {
+    conHeladera += cuenta(await generatePlan({ ...base, heladera: objetivo }, RECETAS));
+    sinHeladera += cuenta(await generatePlan(base, RECETAS));
+  }
+  assert.ok(conHeladera > sinHeladera * 1.25, `heladera no sesgó: con=${conHeladera} sin=${sinHeladera} sobre ${N * 12} comidas`);
+});
+
+await test('intercambiar comida entre días toca solo esos dos días', async () => {
+  const plan = await generatePlan({ adultos: 2, ninos: [], dias: 5, enfoque: 'equilibrado', tipos: [], restricciones: [], evitar: '' }, RECETAS);
+  const a = plan.menu[0].comidas.cena.id;
+  const b = plan.menu[3].comidas.cena.id;
+  const { plan: nuevo, cambiada } = intercambiarComida(plan, 1, 4, 'cena');
+  assert.equal(cambiada, true);
+  assert.equal(nuevo.menu[0].comidas.cena.id, b);
+  assert.equal(nuevo.menu[3].comidas.cena.id, a);
+  assert.equal(nuevo.menu[0].comidas.almuerzo.id, plan.menu[0].comidas.almuerzo.id);
+  assert.equal(nuevo.menu[1].comidas.cena.id, plan.menu[1].comidas.cena.id);
+  assert.equal(intercambiarComida(plan, 1, 1, 'cena').cambiada, false);
+  assert.equal(intercambiarComida(plan, 1, 99, 'cena').cambiada, false);
+  assert.equal(intercambiarComida(plan, 1, 2, 'merienda').cambiada, false);
+  // el plan original no se muta
+  assert.equal(plan.menu[0].comidas.cena.id, a);
+});
+
+await test('el prompt incluye la heladera y planDesdeJSON la conserva', () => {
+  const prompt = construirPrompt({ adultos: 2, ninos: [], dias: 2, enfoque: 'equilibrado', tipos: [], restricciones: [], evitar: '', heladera: ['Huevo', 'Pan'] });
+  assert.match(prompt, /heladera \(ya lo tengo en casa, priorizar\)=Huevo, Pan/);
+  const receta = (t) => ({ nombre: 'R ' + t, tiempo: 15, tags: [], tipos: [], ingredientes: [{ nombre: 'Huevo', cantidad: 1, unidad: 'unidad', categoria: 'lacteos' }], pasos: ['a', 'b'] });
+  const plan = planDesdeJSON({ menu: [{ dia: 1, comidas: { desayuno: receta('d'), almuerzo: receta('a'), cena: receta('c') } }] }, { adultos: 1, ninos: [], heladera: ['Huevo'] });
+  assert.deepEqual(plan.heladera, ['Huevo']);
 });
 
 console.log(`\n${ok} tests OK${process.exitCode ? ' (con fallas)' : ''}`);

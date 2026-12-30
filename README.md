@@ -5,9 +5,12 @@ Web app **mobile-first** para planificar Desayuno / Almuerzo / Cena y generar au
 - Wizard de 5 pasos con barra de progreso, botón atrás y CTA fijo abajo.
 - Porciones equivalentes: adulto = 1.0 · niño 0–3 = 0.3 · 4–8 = 0.5 · 9–13 = 0.75 · 14+ = 1.0.
 - Ilustración SVG dinámica: mesa ámbar con platos (adultos naranja, niños verdes más chicos) que se agregan/quitan y se redistribuyen.
-- Resultado con 2 pestañas: **Menú y recetas** (por día, modal con ingredientes ya escalados + pasos + "Cambiar esta comida") y **Lista de compras** (consolidada por categoría, checkboxes persistentes, copiar para WhatsApp, nuevo plan).
+- **Calorías y macros** por comida, por día y promedio del plan (tabla propia de 85 alimentos en `data/nutricion.json`).
+- **"Lo que tengo en la heladera"**: se marca en el paso 5 o desde la lista de compras; esos ítems no se compran, se muestran aparte y el generador prioriza recetas que los usen.
+- Resultado con 2 pestañas: **Menú y recetas** (por día, modal con ingredientes ya escalados + nutrición + pasos + "Cambiar esta comida" + mover a otro día) y **Lista de compras** (consolidada por categoría, checkboxes persistentes, copiar para WhatsApp, compartir, nuevo plan).
 - Banco de **74 recetas** (26 desayunos · 24 almuerzos · 24 cenas) en `data/recipes.json`.
-- Estado guardado en `localStorage` (plan, paso del wizard, pestaña activa y ítems tachados).
+- **PWA**: manifest + service worker (offline después de la primera visita) e íconos instalables.
+- Estado guardado en `localStorage` (plan, paso del wizard, pestaña activa, ítems tachados y heladera).
 
 ## Cómo ejecutarlo
 
@@ -24,8 +27,10 @@ python3 -m http.server 8000      # o: npm run serve
 Tests del motor (Node 18+):
 
 ```bash
-npm test        # node scripts/test-plan.mjs → 14 tests
+npm test        # node scripts/test-plan.mjs → 21 tests
 ```
+
+El service worker se registra solo en `https` (o sea, en GitHub Pages). Para probar el modo offline en local: abrí `http://localhost:8000/?sw=1`. Si cambiás archivos y no ves los cambios, subí `VERSION` en `sw.js` o desregistrá el SW desde DevTools → Application.
 
 ## Publicar en GitHub Pages
 
@@ -40,19 +45,23 @@ git push -u origin main
 ```
 
 Después en el repo: **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save**.
-En ~1 minuto queda en `https://<usuario>.github.io/<repo>/`.
+En ~1 minuto queda en `https://<usuario>.github.io/<repo>/` (y se puede instalar como app desde el navegador).
 
 `package.json` y `scripts/` no molestan al sitio publicado (son sólo para tests locales).
 
 ## Estructura
 
 ```
-index.html              shell (sólo #app, #modal-root, #toast)
-styles.css              tema dark + todos los componentes
-js/app.js               UI: wizard, resultados, modal, persistencia, copiar a WhatsApp
-js/mealPlanner.js       MOTOR: porciones, filtrado, generación, swap, lista, adaptador LLM
-data/recipes.json       banco de recetas (74)
-scripts/test-plan.mjs   tests del motor (node)
+index.html                shell (sólo #app, #modal-root, #toast) + manifest + íconos
+styles.css                tema dark + todos los componentes
+js/app.js                 UI: wizard, resultados, modal, persistencia, heladera, copiar/compartir
+js/mealPlanner.js         MOTOR: porciones, filtrado, generación, swap, lista, nutrición, adaptador LLM
+data/recipes.json         banco de recetas (74)
+data/nutricion.json       tabla de 85 alimentos (kcal, proteína, carbos, grasas por 100 g + g/unidad y g/cda)
+manifest.webmanifest      PWA
+sw.js                     service worker (cache-first + revalidación)
+icons/                    íconos 192 / 512 / maskable / apple-touch
+scripts/test-plan.mjs     tests del motor (node)
 ```
 
 ### Modelo de datos
@@ -72,6 +81,14 @@ Cada receta:
 ```
 
 `cantidad` es **por porción equivalente** (1 adulto): se multiplica por `comensales.porciones` al mostrar y al armar la lista. `alergenos` es lo que usan las restricciones (`sin_tacc` → `gluten`, `sin_lactosa` → `lactosa`, etc.), así que las restricciones son 100% datos: agregar una receta nueva no requiere tocar código.
+
+### Nutrición
+
+`data/nutricion.json` tiene, por cada alimento, valores por 100 g (o 100 ml): `kcal`, `prot`, `carb`, `gras`, más `gUnidad` (cuántos gramos pesa una unidad: huevo 55 g, banana 120 g, tomate 150 g…) y `gCda` (gramos por cucharada: aceite 14 g, miel 21 g…). Al arrancar, `enriquecerRecetas(recetas, nutricion)` calcula `receta.nutricion` **por porción**, que viaja con el plan (también se hidrata en planes viejos guardados en `localStorage`). Si el archivo falta o no se puede leer, la app funciona igual sin calorías. Para agregar un alimento nuevo alcanza con sumarlo a la tabla; los tests avisan si alguna receta usa un ingrediente sin datos.
+
+### "Lo que tengo en la heladera"
+
+Se guarda como lista de nombres de ingredientes (`respuestas.heladera` / `plan.heladera`). Efecto doble: `buildShoppingList()` excluye esos ítems (y `resumenHeladera()` los devuelve con su cantidad para mostrarlos aparte) y el generador les da un bonus en el scoring a las recetas que los usan. Se puede marcar desde el paso 5 (buscador + chips por categoría) o desde la lista con el botón 🧊 de cada ítem; el "Nuevo plan" conserva la heladera.
 
 ### Prioridades del generador
 
@@ -99,13 +116,15 @@ estado.plan = planDesdeJSON(data, estado.respuestas);         // valida y normal
 
 `planDesdeJSON()` acepta el mismo JSON que devuelve `generatePlan()` (`{ menu: [{ dia, comidas: { desayuno, almuerzo, cena } }] }` con recetas completas), así la UI, la lista de compras y "Cambiar esta comida" siguen funcionando sin cambios. Para el swap, pedile al LLM una receta del mismo `tipo` que respete las restricciones del plan.
 
-## Mejoras sugeridas para la v2
+## Roadmap (ideas para la v3)
 
-1. **Despensa / "ya tengo en casa"**: marcar ingredientes que no hay que comprar y restarlos de la lista.
-2. **Presupuesto y precios**: estimar costo por plan (o consumir precios de un super online) y que "Económico" filtre por costo real.
-3. **Intercambio libre**: poder mover recetas entre días o reasignar un almuerzo a cena (hoy sólo rota la misma comida).
-4. **Sobrantes / meal prep real**: aprovechar ingredientes abiertos (media lata de garbanzos, medio pote de ricota) entre días, y agrupar "cocinar el domingo".
-5. **Banco ampliable**: filtros por tiempo total, técnicas, y recetas con foto; o generación híbrida banco + LLM (con caché) y validación de alérgenos del lado del cliente.
-6. **PWA + offline**: manifest, service worker y compartir por `navigator.share` en mobile; exportar a PDF/Google Keep.
-7. **Nutrición**: macros aproximados por comida y chequeo de equilibrio semanal.
-8. **Accesibilidad y sincronización**: sincronizar el plan entre dispositivos (Supabase/JSON en URL) y permitir editar cantidades de la lista a mano.
+**Ya en la v2:** heladera ("lo que tengo en casa") con exclusión de la lista y bonus en el menú, calorías + macros por comida/día/plan, mover una comida a otro día, PWA offline, compartir con `navigator.share`.
+
+Pendiente:
+
+1. **Presupuesto y precios**: estimar costo por plan (o precios de un super online) y que "Económico" filtre por costo real.
+2. **Reasignar tipo de comida**: mover un almuerzo a cena (hoy se intercambia la misma comida entre días).
+3. **Sobrantes reales**: aprovechar ingredientes abiertos entre días (media lata de garbanzos, medio pote de ricota) y agrupar "cocinar el domingo".
+4. **Objetivo calórico**: pedir kcal diarias objetivo y que el generador apunte a ese rango (la tabla nutricional ya está).
+5. **Cantidades editables** en la lista y **sincronizar** el plan entre dispositivos (Supabase o estado en la URL).
+6. **Banco ampliable**: recetas con foto, filtro por tiempo total y generación híbrida banco + LLM con caché.

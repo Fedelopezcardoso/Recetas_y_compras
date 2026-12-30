@@ -1831,7 +1831,7 @@
    "ingredientes": [
     {
      "nombre": "Masa para tarta",
-     "cantidad": 1,
+     "cantidad": 0.25,
      "unidad": "unidad",
      "categoria": "panaderia",
      "alergenos": [
@@ -2397,7 +2397,7 @@
    "ingredientes": [
     {
      "nombre": "Masa para pizza",
-     "cantidad": 1,
+     "cantidad": 0.5,
      "unidad": "unidad",
      "categoria": "panaderia",
      "alergenos": [
