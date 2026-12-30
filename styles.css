@@ -908,7 +908,7 @@ body.modal-open { overflow: hidden; }
   border-top: 1px solid #26262F;
   background: #18181E;
 }
-.sheet-foot .btn { flex: 1; padding: 0 12px; font-size: 14.5px; }
+.sheet-foot .btn { flex: 1; padding: 0 8px; font-size: 13.5px; white-space: nowrap; }
 .sheet--chico .sheet-foot { border-top: 0; }
 
 /* ------------------------------------------------------------- toast */
