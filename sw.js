@@ -1,6 +1,6 @@
 /* Service worker: cache-first con revalidación en segundo plano (offline OK).
  * Subí VERSION cuando cambies archivos para forzar el refresco en la próxima visita. */
-const VERSION = 'mealplanner-v3';
+const VERSION = 'mealplanner-v4';
 const RECURSOS = [
   './',
   './index.html',
@@ -12,6 +12,9 @@ const RECURSOS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './assets/img/logo.webp',
+  './assets/img/atajo-receta.webp',
+  './assets/img/atajo-heladera.webp',
 ];
 
 self.addEventListener('install', (ev) => {

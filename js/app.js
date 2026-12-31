@@ -1,9 +1,9 @@
 /* ============================================================================
- * app.js — UI del Meal Planner (wizard + resultados)
+ * app.js — UI del Planificador de comida (wizard + resultados)
  * ==========================================================================*/
 import {
   COMIDAS, NOMBRE_COMIDA, ETIQUETAS, TIPOS_COMIDA, RESTRICCIONES, CATEGORIAS,
-  generatePlan, swapMeal, intercambiarComida, buildShoppingList, resumenHeladera,
+  generatePlan, swapMeal, intercambiarComida, buildShoppingList, resumenHeladera, filtrarRecetas,
   scaleIngredientes, enriquecerRecetas, nutricionComida, nutricionDia, kcalDiaPromedio, alertaIngrediente,
   porcionesEquivalentes, porcionNino, rangoEdad, fmtNum,
 } from './mealPlanner.js';
@@ -59,6 +59,11 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+/* Imágenes generadas con IA (assets/img/*.webp): reemplazan a los emojis grandes */
+const IMG = './assets/img/';
+const img = (nombre, cls = '', alt = '') =>
+  `<img class="${cls}" src="${IMG}${nombre}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
 function guardar() {
   try {
@@ -135,7 +140,7 @@ function htmlWizard() {
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <button class="btn-continuar" data-action="continuar">
-        ${paso === PASOS ? '✨ Generar mi plan' : 'Continuar'}
+        ${paso === PASOS ? '✨ Generar mi plan' : '➡️ Continuar'}
       </button>
     </div>`;
 }
@@ -144,11 +149,29 @@ function htmlWizard() {
 
 function paso1() {
   return `
-    <header class="paso-head">
-      <span class="eyebrow">Paso 1 de ${PASOS}</span>
+    <header class="paso-head inicio">
+      <div class="marca">
+        <img class="marca-logo" src="${IMG}logo.webp" alt="" width="44" height="44" decoding="async">
+        <div class="marca-txt">
+          <b>Planificador de comida</b>
+          <small>Menú semanal + lista de compras automática</small>
+        </div>
+      </div>
+      <span class="eyebrow">Paso 1 de ${PASOS} · Comensales</span>
       <h1>¿Para cuántos cocinas?</h1>
       <p class="sub">Ajustamos cada receta y la lista de compras a las porciones reales.</p>
     </header>
+
+    <div class="atajos">
+      <button class="atajo" data-action="receta-random">
+        <span class="atajo-img">${img('atajo-receta', '', '')}</span>
+        <span class="atajo-txt"><b>🎲 Receta al azar</b><small>¿Qué comemos hoy?</small></span>
+      </button>
+      <button class="atajo" data-action="ir-heladera">
+        <span class="atajo-img">${img('atajo-heladera', '', '')}</span>
+        <span class="atajo-txt"><b>🧊 Mi heladera</b><small>Lo que ya tenés en casa</small></span>
+      </button>
+    </div>
 
     <div class="tablero">
       <svg id="mesa-svg" class="mesa-svg" viewBox="0 20 340 196" role="img" aria-label="Mesa con platos">
@@ -175,7 +198,7 @@ function paso1() {
     <section class="card">
       <div class="fila">
         <div class="fila-txt">
-          <div class="fila-titulo">Adultos</div>
+          <div class="fila-titulo">🧑 Adultos</div>
           <div class="fila-hint">Porción completa (×1)</div>
         </div>
         <div class="stepper">
@@ -189,7 +212,7 @@ function paso1() {
 
       <div class="fila">
         <div class="fila-txt">
-          <div class="fila-titulo">¿Hay niños?</div>
+          <div class="fila-titulo">👶 ¿Hay niños?</div>
           <div class="fila-hint">La porción se ajusta según la edad</div>
         </div>
         <button id="sw-ninos" class="switch" role="switch" aria-checked="false" aria-label="¿Hay niños?" data-action="ninos-toggle">
@@ -357,8 +380,8 @@ function paso2() {
   const d = estado.respuestas.dias;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 2 de ${PASOS}</span>
-      <h1>¿Para cuántos días vas a comprar?</h1>
+      <span class="eyebrow">Paso 2 de ${PASOS} · Días</span>
+      <h1>📅 ¿Para cuántos días vas a comprar?</h1>
       <p class="sub">Armamos 3 comidas por día: desayuno, almuerzo y cena.</p>
     </header>
 
@@ -403,8 +426,8 @@ function pasoObjetivo() {
   const esCustom = obj !== null && !OBJETIVOS.includes(obj);
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 3 de ${PASOS}</span>
-      <h1>¿Tenés un objetivo calórico?</h1>
+      <span class="eyebrow">Paso 3 de ${PASOS} · Objetivo</span>
+      <h1>🎯 ¿Tenés un objetivo calórico?</h1>
       <p class="sub">Por persona y por día. Es opcional: si no tenés uno, no apuntamos a ningún número.</p>
     </header>
 
@@ -439,14 +462,14 @@ function pasoEnfoque() {
   const sel = estado.respuestas.enfoque;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 4 de ${PASOS}</span>
-      <h1>¿Cuál es tu enfoque?</h1>
+      <span class="eyebrow">Paso 4 de ${PASOS} · Enfoque</span>
+      <h1>⚡ ¿Cuál es tu enfoque?</h1>
       <p class="sub">Elegí uno: define qué recetas priorizamos en todo el plan.</p>
     </header>
     <div class="opciones">
       ${Object.entries(ETIQUETAS).map(([k, e]) => `
         <button class="opcion ${sel === k ? 'is-on' : ''}" data-action="enfoque" data-enfoque="${k}" aria-pressed="${sel === k}">
-          <span class="opcion-emoji">${e.emoji}</span>
+          <span class="opcion-emoji">${img('enfoque-' + k)}</span>
           <span class="opcion-txt"><b>${e.nombre}</b><small>${e.desc}</small></span>
           <span class="radio" aria-hidden="true"></span>
         </button>`).join('')}
@@ -461,8 +484,8 @@ function pasoTipos() {
   const sel = estado.respuestas.tipos;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 5 de ${PASOS}</span>
-      <h1>¿Qué tipo de comida preferís?</h1>
+      <span class="eyebrow">Paso 5 de ${PASOS} · Cocina</span>
+      <h1>🍽️ ¿Qué tipo de comida preferís?</h1>
       <p class="sub">Podés elegir varias. La mediterránea viene marcada porque es la más equilibrada y saludable.</p>
     </header>
     <div class="chips-grid">
@@ -471,7 +494,7 @@ function pasoTipos() {
         const on = sel.includes(k);
         return `
           <button class="chip chip--tipo ${on ? 'is-on' : ''}" data-action="tipo" data-tipo="${k}" aria-pressed="${on}">
-            <span class="chip-emoji">${t.emoji}</span>
+            <span class="chip-emoji chip-emoji--img">${img('tipo-' + k)}</span>
             <span class="chip-nombre">${t.nombre}</span>
             ${k === 'mediterranea' ? '<span class="badge-sano">Más sano</span>' : ''}
           </button>`;
@@ -492,12 +515,12 @@ function pasoRestricciones() {
   const r = estado.respuestas;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 6 de ${PASOS}</span>
-      <h1>Restricciones y preferencias</h1>
+      <span class="eyebrow">Paso 6 de ${PASOS} · Restricciones</span>
+      <h1>🚫 Restricciones y preferencias</h1>
       <p class="sub">Las restricciones se respetan siempre. Si falta variedad, primero relajamos el estilo de cocina.</p>
     </header>
 
-    <h3 class="sec-title">Restricciones</h3>
+    <h3 class="sec-title">🚫 Restricciones</h3>
     <div class="chips-wrap">
       ${Object.entries(RESTRICCIONES).map(([k, v]) => {
         const on = r.restricciones.includes(k);
@@ -508,7 +531,7 @@ function pasoRestricciones() {
       }).join('')}
     </div>
 
-    <h3 class="sec-title">¿Qué ingredientes querés evitar?</h3>
+    <h3 class="sec-title">🙅 ¿Qué ingredientes querés evitar?</h3>
     <textarea id="evitar" class="campo" rows="2" placeholder="Ej: cilantro, aceitunas, hígado" autocomplete="off" spellcheck="false">${esc(r.evitar)}</textarea>
     <p class="hint">Separalos con comas. Si evitás un ingrediente, sacamos toda receta que lo use.</p>
 
@@ -592,7 +615,7 @@ function htmlResultados() {
       <div class="res-top">
         <div>
           <span class="eyebrow">Plan de ${p.dias} ${p.dias === 1 ? 'día' : 'días'}</span>
-          <h1>Tu menú</h1>
+          <h1>🍽️ Tu menú</h1>
         </div>
         <button class="btn-ghost" data-action="nuevo">↺ Nuevo plan</button>
       </div>
@@ -606,9 +629,9 @@ function htmlResultados() {
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="tab ${estado.tab === 'menu' ? 'is-on' : ''}" role="tab" aria-selected="${estado.tab === 'menu'}" data-action="tab" data-tab="menu">Menú y recetas</button>
+      <button class="tab ${estado.tab === 'menu' ? 'is-on' : ''}" role="tab" aria-selected="${estado.tab === 'menu'}" data-action="tab" data-tab="menu">🍳 Menú y recetas</button>
       <button class="tab ${estado.tab === 'lista' ? 'is-on' : ''}" role="tab" aria-selected="${estado.tab === 'lista'}" data-action="tab" data-tab="lista">
-        Lista de compras${pendientes ? ` <span class="tab-badge">${pendientes}</span>` : ''}
+        🛒 Lista de compras${pendientes ? ` <span class="tab-badge">${pendientes}</span>` : ''}
       </button>
     </div>
 
@@ -648,7 +671,7 @@ function htmlMenu() {
     return `
     <section class="dia">
       <div class="dia-head">
-        <h2>Día ${d.dia}</h2>
+        <h2>📅 Día ${d.dia}</h2>
         ${nd ? `<span class="dia-kcal${clase}" title="Por persona${p.objetivoKcal ? ` · objetivo ${p.objetivoKcal} kcal` : ''}">🔥 ${nd.kcal.toLocaleString('es-AR')}${p.objetivoKcal ? ` / ${p.objetivoKcal.toLocaleString('es-AR')}` : ''} kcal</span>` : ''}
         <span class="dia-line"></span>
       </div>
@@ -667,17 +690,20 @@ function tarjetaComida(dia, tipo) {
   const kcal = r.nutricion ? ` · 🔥 ${r.nutricion.kcal} kcal` : '';
   return `
     <button class="meal meal--${tipo}" data-action="abrir" data-dia="${dia.dia}" data-tipo="${tipo}" aria-label="${NOMBRE_COMIDA[tipo]} del día ${dia.dia}: ${esc(r.nombre)}">
-      <span class="meal-top">
-        <span class="meal-tipo meal-tipo--${tipo}">${NOMBRE_COMIDA[tipo]}</span>
-        <span class="meal-time">⏱ ${r.tiempo} min${kcal}</span>
-      </span>
-      <span class="meal-nombre">${esc(r.nombre)}</span>
-      <span class="meal-tags">
-        ${(r.tags || []).slice(0, 3).map((t) => `<span class="tag">${ETIQUETAS[t] ? ETIQUETAS[t].emoji + ' ' + ETIQUETAS[t].nombre : esc(t)}</span>`).join('')}
-      </span>
-      <span class="meal-foot">
-        <span>🍽️ ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}</span>
-        <span class="meal-more">Ver receta →</span>
+      <span class="meal-img">${img('meal-' + tipo, '', '')}</span>
+      <span class="meal-body">
+        <span class="meal-top">
+          <span class="meal-tipo meal-tipo--${tipo}">${NOMBRE_COMIDA[tipo]}</span>
+          <span class="meal-time">⏱ ${r.tiempo} min${kcal}</span>
+        </span>
+        <span class="meal-nombre">${esc(r.nombre)}</span>
+        <span class="meal-tags">
+          ${(r.tags || []).slice(0, 3).map((t) => `<span class="tag">${ETIQUETAS[t] ? ETIQUETAS[t].emoji + ' ' + ETIQUETAS[t].nombre : esc(t)}</span>`).join('')}
+        </span>
+        <span class="meal-foot">
+          <span>🍽️ ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}</span>
+          <span class="meal-more">Ver receta →</span>
+        </span>
       </span>
     </button>`;
 }
@@ -697,7 +723,7 @@ function htmlLista() {
 
     ${enCasa.length ? `
       <section class="grupo grupo--heladera">
-        <h2 class="grupo-titulo"><span class="grupo-emoji">🧊</span>Lo que tenés en la heladera <span class="grupo-sub">no se compra</span></h2>
+        <h2 class="grupo-titulo"><span class="grupo-img grupo-img--heladera">${img('atajo-heladera', '', '')}</span>Lo que tenés en la heladera <span class="grupo-sub">no se compra</span></h2>
         <ul class="items items--heladera">
           ${enCasa.map((it) => `
             <li class="item item--heladera">
@@ -710,7 +736,7 @@ function htmlLista() {
 
     ${grupos.map((g) => `
       <section class="grupo">
-        <h2 class="grupo-titulo"><span class="grupo-emoji">${g.emoji}</span>${esc(g.nombre)}</h2>
+        <h2 class="grupo-titulo"><span class="grupo-img">${img('cat-' + g.id, '', g.nombre)}</span>${esc(g.nombre)}</h2>
         <ul class="items">
           ${g.items.map((it) => {
             const done = !!ch[it.key];
@@ -745,20 +771,16 @@ function renderModal() {
     return;
   }
   document.body.classList.add('modal-open');
-  root.innerHTML = modal.tipo === 'nuevo' ? htmlModalNuevo() : htmlModalReceta();
+  root.innerHTML = modal.tipo === 'nuevo' ? htmlModalNuevo()
+    : modal.tipo === 'azar' ? htmlModalAzar()
+    : htmlModalReceta();
 }
 
-function htmlModalReceta() {
-  const p = estado.plan;
-  const diaObj = p.menu.find((d) => d.dia === modal.dia);
-  if (!diaObj) return '';
-  const r = diaObj.comidas[modal.comida];
-  const porciones = p.comensales.porciones;
+/** Ficha de receta compartida por el plan y por "receta al azar". */
+function sheetReceta({ r, porciones, etiqueta, extraBody = '', pie }) {
   const ings = scaleIngredientes(r, porciones);
   const n = r.nutricion || null;
   const total = nutricionComida(r, porciones);
-  const mismoDia = (otro) => otro && otro.id === r.id;
-
   return `
     <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(r.nombre)}">
       <div class="modal-backdrop" data-action="cerrar-modal"></div>
@@ -766,7 +788,7 @@ function htmlModalReceta() {
         <div class="sheet-handle" aria-hidden="true"></div>
         <div class="sheet-head">
           <div class="sheet-head-txt">
-            <span class="meal-tipo meal-tipo--${modal.comida}">${NOMBRE_COMIDA[modal.comida]} · Día ${modal.dia}</span>
+            ${etiqueta}
             <h2>${esc(r.nombre)}</h2>
             <div class="sheet-meta">⏱ ${r.tiempo} min · 🍽️ ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}${n ? ` · 🔥 ${n.kcal} kcal por porción` : ''}</div>
             <div class="meal-tags">
@@ -780,24 +802,18 @@ function htmlModalReceta() {
           ${n ? `
             <div class="nutri">
               <div class="nutri-grid">
-                <div class="nutri-item nutri-item--kcal"><b>${n.kcal}</b><small>kcal / porción</small></div>
-                <div class="nutri-item"><b>${n.prot} g</b><small>proteína</small></div>
-                <div class="nutri-item"><b>${n.carb} g</b><small>carbos</small></div>
-                <div class="nutri-item"><b>${n.gras} g</b><small>grasas</small></div>
+                <div class="nutri-item nutri-item--kcal"><b>${n.kcal}</b><small>🔥 kcal</small></div>
+                <div class="nutri-item"><b>${n.prot} g</b><small>🥩 proteína</small></div>
+                <div class="nutri-item"><b>${n.carb} g</b><small>🍞 carbos</small></div>
+                <div class="nutri-item"><b>${n.gras} g</b><small>🥑 grasas</small></div>
               </div>
               <p class="nutri-nota">Total para ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}: ≈ ${total.kcal.toLocaleString('es-AR')} kcal · ${total.prot} g prot · ${total.carb} g carb · ${total.gras} g grasa</p>
               <p class="nutri-fuente">Valores de USDA FoodData Central. Porción = adulto estándar; puede variar ±10–15 % según marca y cocción.</p>
             </div>` : ''}
 
-          ${p.menu.length > 1 ? `
-            <div class="mover">
-              <span class="mover-label">Mover a otro día</span>
-              <div class="mover-dias">
-                ${p.menu.map((d) => `<button class="dia-chip ${d.dia === modal.dia ? 'is-on' : ''}" data-action="mover-dia" data-dia="${d.dia}" aria-label="Mover al día ${d.dia}" ${d.dia === modal.dia || mismoDia(d.comidas[modal.comida]) ? 'disabled' : ''}>${d.dia}</button>`).join('')}
-              </div>
-            </div>` : ''}
+          ${extraBody}
 
-          <h4 class="sec-title">Ingredientes <small>para ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}</small></h4>
+          <h4 class="sec-title">🥕 Ingredientes <small>para ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}</small></h4>
           <ul class="ings">
             ${ings.map((i) => {
               const alerta = alertaIngrediente(i.nombre);
@@ -805,18 +821,50 @@ function htmlModalReceta() {
             }).join('')}
           </ul>
 
-          <h4 class="sec-title">Preparación</h4>
+          <h4 class="sec-title">👨‍🍳 Preparación</h4>
           <ol class="pasos">${(r.pasos || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
 
           ${r.tip ? `<div class="tip">💡 ${esc(r.tip)}</div>` : ''}
         </div>
 
-        <div class="sheet-foot">
-          <button class="btn btn--ghost" data-action="cambiar" data-dia="${modal.dia}" data-comida="${modal.comida}">🔄 Cambiar esta comida</button>
-          <button class="btn btn--primary" data-action="cerrar-modal">Listo</button>
-        </div>
+        <div class="sheet-foot">${pie}</div>
       </div>
     </div>`;
+}
+
+function htmlModalReceta() {
+  const p = estado.plan;
+  const diaObj = p.menu.find((d) => d.dia === modal.dia);
+  if (!diaObj) return '';
+  const r = diaObj.comidas[modal.comida];
+  const porciones = p.comensales.porciones;
+  const mismoDia = (otro) => otro && otro.id === r.id;
+  const mover = p.menu.length > 1 ? `
+            <div class="mover">
+              <span class="mover-label">🔀 Mover a otro día</span>
+              <div class="mover-dias">
+                ${p.menu.map((d) => `<button class="dia-chip ${d.dia === modal.dia ? 'is-on' : ''}" data-action="mover-dia" data-dia="${d.dia}" aria-label="Mover al día ${d.dia}" ${d.dia === modal.dia || mismoDia(d.comidas[modal.comida]) ? 'disabled' : ''}>${d.dia}</button>`).join('')}
+              </div>
+            </div>` : '';
+  return sheetReceta({
+    r, porciones,
+    etiqueta: `<span class="meal-tipo meal-tipo--${modal.comida}">${NOMBRE_COMIDA[modal.comida]} · Día ${modal.dia}</span>`,
+    extraBody: mover,
+    pie: `<button class="btn btn--ghost" data-action="cambiar" data-dia="${modal.dia}" data-comida="${modal.comida}">🔄 Cambiar esta comida</button>
+          <button class="btn btn--primary" data-action="cerrar-modal">Listo</button>`,
+  });
+}
+
+function htmlModalAzar() {
+  const r = modal.receta;
+  const porciones = porcionesEquivalentes(estado.respuestas);
+  return sheetReceta({
+    r, porciones,
+    etiqueta: `<span class="meal-tipo meal-tipo--azar">🎲 ${NOMBRE_COMIDA[r.tipo] || 'Receta'} · al azar</span>`,
+    extraBody: '<p class="nota nota--azar">Idea suelta: no está en tu plan. Tocá «Otra al azar» para ver más, o cerrá y armá tu plan como siempre.</p>',
+    pie: `<button class="btn btn--ghost" data-action="azar-otra">🎲 Otra al azar</button>
+          <button class="btn btn--primary" data-action="cerrar-modal">Listo</button>`,
+  });
 }
 
 function htmlModalNuevo() {
@@ -950,6 +998,11 @@ function onAppClick(ev) {
       break;
     }
 
+    /* atajos del inicio */
+    case 'receta-random': abrirRecetaAlAzar(); break;
+    case 'azar-otra': abrirRecetaAlAzar(); break;
+    case 'ir-heladera': irAHeladera(); break;
+
     /* resultados */
     case 'tab': estado.tab = el.dataset.tab; guardar(); render(); window.scrollTo(0, 0); break;
     case 'abrir': modal = { tipo: 'receta', dia: Number(el.dataset.dia), comida: el.dataset.tipo }; renderModal(); break;
@@ -1030,6 +1083,43 @@ async function cambiarComida(dia, comida) {
   render();
   renderModal();
   toast('Receta cambiada 🔄');
+}
+
+/* ---- atajos del inicio: receta al azar + ir a la heladera ---- */
+
+function recetaAlAzar() {
+  const r = estado.respuestas;
+  const pool = filtrarRecetas(RECETAS, { restricciones: r.restricciones, evitar: r.evitar });
+  const todas = COMIDAS.flatMap((c) => pool[c] || []);
+  if (!todas.length) return null;
+  const ultima = modal && modal.receta ? modal.receta.id : null;
+  const candidatas = todas.filter((x) => x.id !== ultima);
+  const lista = candidatas.length ? candidatas : todas;
+  return lista[Math.floor(Math.random() * lista.length)];
+}
+
+function abrirRecetaAlAzar() {
+  const r = recetaAlAzar();
+  if (!r) { toast('No hay recetas con esas restricciones. Probá quitar alguna.'); return; }
+  modal = { tipo: 'azar', receta: r };
+  renderModal();
+}
+
+function irAHeladera() {
+  estado.paso = PASOS;
+  heladeraAbierta = true;
+  guardar();
+  render();
+  setTimeout(() => {
+    const caja = $('.heladera');
+    if (!caja) return;
+    caja.classList.add('heladera--destacada');
+    caja.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+  setTimeout(() => {
+    const inp = $('#heladera-buscar');
+    if (inp) inp.focus({ preventScroll: true });
+  }, 700);
 }
 
 /* ---- "Lo que tengo en la heladera" ---- */
@@ -1156,7 +1246,7 @@ function textoWhatsApp() {
     lineas.push(`🧊 _Ya tengo en casa: ${enCasa.map((i) => i.nombre).join(', ')}_`);
   }
   lineas.push('');
-  lineas.push('_Armado con Meal Planner_');
+  lineas.push('_Armado con Planificador de comida_');
   return lineas.join('\n');
 }
 
@@ -1208,6 +1298,10 @@ async function init() {
   const modalRoot = $('#modal-root');
   modalRoot.addEventListener('click', onAppClick);
   document.addEventListener('keydown', onKeydown);
+  // si una imagen no carga (sin red / falta el archivo), se oculta y queda el fondo del contenedor
+  document.addEventListener('error', (e) => {
+    if (e.target && e.target.tagName === 'IMG') e.target.classList.add('img-rota');
+  }, true);
 
   try {
     const [res, resNut] = await Promise.all([

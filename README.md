@@ -1,9 +1,11 @@
-# 🍽️Planificador de comida — MVP
+# 🍽️ Planificador de comida — MVP
 
 Web app **mobile-first** para planificar Desayuno / Almuerzo / Cena y generar automáticamente la **lista de compras consolidada**, sin backend.
 
 **Demo en vivo:** https://fedelopezcardoso.github.io/Recetas_y_compras/
 
+- **Inicio con atajos**: botón «🎲 Receta al azar» (abre una receta suelta, con «Otra al azar», respetando tus restricciones) y «🧊 Mi heladera» (te lleva directo al selector de lo que ya tenés en casa, ya abierto).
+- **Imágenes generadas con IA** (Flux vía Pollinations) en lugar de emojis grandes: marca, atajos, tipos de comida, enfoques, comidas del plan y categorías de la lista de compras (ver [Imágenes](#imágenes)).
 - Wizard de 6 pasos con barra de progreso, botón atrás y CTA fijo abajo.
 - Porciones equivalentes: adulto = 1.0 · niño 0–3 = 0.3 · 4–8 = 0.5 · 9–13 = 0.75 · 14+ = 1.0.
 - Ilustración SVG dinámica: mesa ámbar con platos (adultos naranja, niños verdes más chicos) que se agregan/quitan y se redistribuyen.
@@ -65,6 +67,8 @@ js/app.js                 UI: wizard, resultados, modal, persistencia, heladera,
 js/mealPlanner.js         MOTOR: porciones, filtrado, generación, balanceo calórico, swap, lista, nutrición, adaptador LLM
 data/recipes.json         banco de recetas (79)
 data/nutricion.json       tabla de 85 alimentos con fuente USDA por alimento (ver abajo)
+assets/img/*.webp         imágenes ilustrativas generadas con IA (320x320, ~5–15 KB c/u)
+scripts/generar-imagenes.py  regenera esas imágenes (Pollinations/Flux) y las pasa a webp
 manifest.webmanifest      PWA
 sw.js                     service worker (cache-first + revalidación)
 icons/                    íconos 192 / 512 / maskable / apple-touch
@@ -104,6 +108,10 @@ Cada receta:
 - **Cobertura del plan.** El menú cubre desayuno, almuerzo y cena: sin objetivo, un plan promedio ronda **1.550–1.600 kcal por persona** (déficit para un adulto promedio, y no incluye colaciones). Si necesitás más energía, usá el objetivo calórico (el banco llega hasta ~2.200–2.300 kcal/día; por encima de eso la app avisa que no alcanza).
 - **Alérgenos: criterio prudente, no certificación.** Las restricciones son datos (`alergenos` por ingrediente) y se aplican de forma dura. El caldo cubito está marcado con gluten (los comerciales casi siempre lo tienen) y los procesados dudosos (chorizo, jamón cocido, salsa de soja, mayonesa) muestran un aviso de rótulo en la receta. **Para celiaquía o alergias severas hay que verificar cada rótulo**: esto es una ayuda para planificar, no un reemplazo del criterio médico.
 - **Lo que NO está medido:** los enfoques "Económico" (no hay precios), "Equilibrado" y "Meal prep" son criterios editoriales. Los otros tres sí son verificables y los chequean los tests: **Rápido** ≤ 30 min, **Alto en proteína** ≥ 25 g de proteína por porción, **Liviano** ≤ 620 kcal y ≤ 28 g de grasa.
+
+### Imágenes
+
+Las fotos de `assets/img/` las generó una IA (Flux, vía la API gratuita de Pollinations.ai) y se convirtieron a webp de 320×320 con `scripts/generar-imagenes.py`. **Son ilustrativas**: no son fotos de las recetas exactas del banco (por ejemplo, la tarjeta de "Cena" muestra una omelette con ensalada, no cada cena del plan). Se recortó la marca de agua inferior y, si una imagen no carga, la UI muestra el fondo del contenedor sin romperse. Para reemplazarlas por fotos propias: poné el archivo con el mismo nombre en `assets/img/<nombre>.webp` (la lista de nombres está en el script).
 
 ### "Lo que tengo en la heladera"
 
