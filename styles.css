@@ -1261,3 +1261,47 @@ code {
 
 
 img.img-rota { visibility: hidden; }
+
+/* ---- hero de la receta + recetas del plan en la lista de compras ---- */
+.sheet-hero { position: relative; flex: 0 0 auto; height: 150px; overflow: hidden; border-radius: 26px 26px 0 0; background: #23232B; }
+.sheet-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sheet-hero::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 60px;
+  background: linear-gradient(180deg, rgba(24, 24, 30, 0), rgba(24, 24, 30, .95));
+  pointer-events: none;
+}
+.sheet-handle--hero {
+  position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+  margin: 0; z-index: 2;
+  background: rgba(255, 255, 255, .8);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, .55);
+}
+
+.rp { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: #16161B; overflow: hidden; }
+.rp summary {
+  list-style: none;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+  padding: 12px 14px; cursor: pointer;
+}
+.rp summary::-webkit-details-marker { display: none; }
+.rp summary::after { content: "▾"; color: var(--muted); font-size: 12px; margin-left: auto; }
+.rp details[open] summary::after { content: "▴"; }
+.rp-titulo { font-size: 14px; font-weight: 700; color: #EDEDF3; }
+.rp-hint { font-size: 11.5px; color: var(--muted); }
+.rp-lista { display: flex; flex-direction: column; gap: 12px; padding: 2px 12px 12px; border-top: 1px solid #22222A; }
+.rp-dia { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+.rp-dia-num { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rp-meal {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 6px; border: 1px solid var(--line); border-radius: 14px;
+  background: #1B1B21; color: inherit; text-align: left; cursor: pointer;
+  transition: border-color .16s, background .16s, transform .1s;
+}
+.rp-meal:hover { border-color: #3A3A46; background: #1F1F26; }
+.rp-meal:active { transform: scale(.99); }
+.rp-img { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 11px; overflow: hidden; background: #23232B; }
+.rp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rp-txt { display: flex; flex-direction: column; min-width: 0; }
+.rp-txt small { font-size: 10.5px; color: var(--muted); }
+.rp-txt b { font-size: 13.5px; font-weight: 650; line-height: 1.2; }

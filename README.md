@@ -5,14 +5,14 @@ Web app **mobile-first** para planificar Desayuno / Almuerzo / Cena y generar au
 **Demo en vivo:** https://fedelopezcardoso.github.io/Recetas_y_compras/
 
 - **Inicio con atajos**: botón «🎲 Receta al azar» (abre una receta suelta, con «Otra al azar», respetando tus restricciones) y «🧊 Mi heladera» (te lleva directo al selector de lo que ya tenés en casa, ya abierto).
-- **Imágenes generadas con IA** (Flux vía Pollinations) en lugar de emojis grandes: marca, atajos, tipos de comida, enfoques, comidas del plan y categorías de la lista de compras (ver [Imágenes](#imágenes)).
+- **Imágenes generadas con IA** (Flux vía Pollinations): una por cada receta en `assets/img/recetas/<id>.webp` (tarjeta y cabecera de la ficha), más las ilustraciones de marca, atajos, tipos de comida, enfoques, comidas y categorías de la lista de compras (ver [Imágenes](#imágenes)).
 - Wizard de 6 pasos con barra de progreso, botón atrás y CTA fijo abajo.
 - Porciones equivalentes: adulto = 1.0 · niño 0–3 = 0.3 · 4–8 = 0.5 · 9–13 = 0.75 · 14+ = 1.0.
 - Ilustración SVG dinámica: mesa ámbar con platos (adultos naranja, niños verdes más chicos) que se agregan/quitan y se redistribuyen.
 - **Objetivo calórico configurable** (paso 3): sin objetivo, 1.600 / 1.800 / 2.000 / 2.200 o un valor propio entre 1.200 y 3.500 kcal por persona y día. El menú se balancea para caer dentro de ±10 % cada día; si no se puede, lo dice en pantalla en vez de fingir.
 - **Calorías y macros** por comida, por día y promedio del plan, con tabla propia de 85 alimentos verificada contra **USDA FoodData Central** (82 con ficha USDA, 3 estimados declarados, 7 pesos de porción estimados y documentados).
 - **"Lo que tengo en la heladera"**: se marca en el paso 6 o desde la lista de compras; esos ítems no se compran, se muestran aparte y el generador prioriza recetas que los usen.
-- Resultado con 2 pestañas: **Menú y recetas** (por día, modal con ingredientes ya escalados + nutrición + alertas de rótulo + pasos + "Cambiar esta comida" + mover a otro día) y **Lista de compras** (consolidada por categoría, checkboxes persistentes, copiar para WhatsApp, compartir, nuevo plan).
+- Resultado con 2 pestañas: **Menú y recetas** (por día, tarjetas con foto, modal con foto de cabecera + ingredientes ya escalados + nutrición + alertas de rótulo + pasos + "Cambiar esta comida" + mover a otro día) y **Lista de compras** (consolidada por categoría, checkboxes persistentes, bloque desplegable **"🍽️ Recetas de estos días"** con las 3 comidas de cada día que abren su ficha, copiar para WhatsApp —el texto copiado incluye el menú día por día—, compartir, nuevo plan).
 - Banco de **79 recetas** (29 desayunos · 24 almuerzos · 26 cenas) en `data/recipes.json`, con etiquetas de enfoque **verificables** (rápido ≤ 30 min · alto en proteína ≥ 25 g · liviano ≤ 620 kcal y ≤ 28 g de grasa).
 - **PWA**: manifest + service worker (offline después de la primera visita) e íconos instalables.
 - Estado guardado en `localStorage` (plan, paso del wizard, pestaña activa, ítems tachados y heladera).
@@ -68,6 +68,7 @@ js/mealPlanner.js         MOTOR: porciones, filtrado, generación, balanceo cal�
 data/recipes.json         banco de recetas (79)
 data/nutricion.json       tabla de 85 alimentos con fuente USDA por alimento (ver abajo)
 assets/img/*.webp         imágenes ilustrativas generadas con IA (320x320, ~5–15 KB c/u)
+assets/img/recetas/*.webp una imagen IA por receta (384x384, se nombra con el id: des-01.webp…)
 scripts/generar-imagenes.py  regenera esas imágenes (Pollinations/Flux) y las pasa a webp
 manifest.webmanifest      PWA
 sw.js                     service worker (cache-first + revalidación)
@@ -111,7 +112,7 @@ Cada receta:
 
 ### Imágenes
 
-Las fotos de `assets/img/` las generó una IA (Flux, vía la API gratuita de Pollinations.ai) y se convirtieron a webp de 320×320 con `scripts/generar-imagenes.py`. **Son ilustrativas**: no son fotos de las recetas exactas del banco (por ejemplo, la tarjeta de "Cena" muestra una omelette con ensalada, no cada cena del plan). Se recortó la marca de agua inferior y, si una imagen no carga, la UI muestra el fondo del contenedor sin romperse. Para reemplazarlas por fotos propias: poné el archivo con el mismo nombre en `assets/img/<nombre>.webp` (la lista de nombres está en el script).
+Las fotos de `assets/img/` las generó una IA (Flux, vía la API gratuita de Pollinations.ai) y se convirtieron a webp con `scripts/generar-imagenes.py`. Hay una **imagen por receta** (`assets/img/recetas/<id>.webp`, generada con el nombre de la receta como prompt) y fotos genéricas para marca, atajos, enfoques, estilos, tipos de comida y categorías. **Son ilustrativas**: la IA aproxima el plato, no es la foto exacta de la receta (y a veces confunde ingredientes). Si falta la imagen de una receta, la app cae automáticamente a la foto genérica de su tipo de comida; si tampoco está, queda el fondo del contenedor. Para reemplazarlas por fotos propias: poné el archivo con el mismo nombre (`assets/img/recetas/des-01.webp`, etc.).
 
 ### "Lo que tengo en la heladera"
 

@@ -64,6 +64,9 @@ const esc = (s) => String(s ?? '')
 const IMG = './assets/img/';
 const img = (nombre, cls = '', alt = '') =>
   `<img class="${cls}" src="${IMG}${nombre}.webp" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+/* Imagen propia de cada receta; si todavía no existe, cae a la foto genérica de su tipo de comida */
+const imgReceta = (r, cls = '', alt = '', eager = false) =>
+  `<img class="${cls}" src="${IMG}recetas/${esc(r.id)}.webp" data-fallback="${IMG}meal-${r.tipo}.webp" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 
 function guardar() {
   try {
@@ -690,7 +693,7 @@ function tarjetaComida(dia, tipo) {
   const kcal = r.nutricion ? ` · 🔥 ${r.nutricion.kcal} kcal` : '';
   return `
     <button class="meal meal--${tipo}" data-action="abrir" data-dia="${dia.dia}" data-tipo="${tipo}" aria-label="${NOMBRE_COMIDA[tipo]} del día ${dia.dia}: ${esc(r.nombre)}">
-      <span class="meal-img">${img('meal-' + tipo, '', '')}</span>
+      <span class="meal-img">${imgReceta(r, '', '')}</span>
       <span class="meal-body">
         <span class="meal-top">
           <span class="meal-tipo meal-tipo--${tipo}">${NOMBRE_COMIDA[tipo]}</span>
@@ -720,6 +723,29 @@ function htmlLista() {
     <div class="lista-top">
       <span class="lista-falta" id="lista-falta">${pendientes === 0 ? '¡Listo! No falta nada 🎉' : `Faltan ${pendientes} de ${total} ítems`}</span>
     </div>
+
+    <section class="rp">
+      <details>
+        <summary>
+          <span class="rp-titulo">🍽️ Recetas de estos ${p.dias} ${p.dias === 1 ? 'día' : 'días'}</span>
+          <span class="rp-hint">tocá una para abrirla</span>
+        </summary>
+        <div class="rp-lista">
+          ${p.menu.map((d) => `
+            <div class="rp-dia">
+              <span class="rp-dia-num">📅 Día ${d.dia}</span>
+              ${COMIDAS.map((t) => {
+                const r = d.comidas[t];
+                if (!r) return '';
+                return `<button class="rp-meal" data-action="abrir" data-dia="${d.dia}" data-tipo="${t}">
+                  <span class="rp-img">${imgReceta(r, '', '')}</span>
+                  <span class="rp-txt"><small>${NOMBRE_COMIDA[t]} · ${r.tiempo} min</small><b>${esc(r.nombre)}</b></span>
+                </button>`;
+              }).join('')}
+            </div>`).join('')}
+        </div>
+      </details>
+    </section>
 
     ${enCasa.length ? `
       <section class="grupo grupo--heladera">
@@ -785,7 +811,10 @@ function sheetReceta({ r, porciones, etiqueta, extraBody = '', pie }) {
     <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(r.nombre)}">
       <div class="modal-backdrop" data-action="cerrar-modal"></div>
       <div class="sheet">
-        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-hero">
+          ${imgReceta(r, 'sheet-hero-img', '', true)}
+          <span class="sheet-handle sheet-handle--hero" aria-hidden="true"></span>
+        </div>
         <div class="sheet-head">
           <div class="sheet-head-txt">
             ${etiqueta}
@@ -1246,6 +1275,15 @@ function textoWhatsApp() {
     lineas.push(`🧊 _Ya tengo en casa: ${enCasa.map((i) => i.nombre).join(', ')}_`);
   }
   lineas.push('');
+  lineas.push(`📅 *Recetas de estos ${p.dias} ${p.dias === 1 ? 'día' : 'días'}*`);
+  for (const d of p.menu) {
+    lineas.push(`*Día ${d.dia}*`);
+    for (const t of COMIDAS) {
+      const r = d.comidas[t];
+      if (r) lineas.push(`${t === 'desayuno' ? '🌅' : t === 'almuerzo' ? '🌞' : '🌙'} ${NOMBRE_COMIDA[t]}: ${r.nombre}`);
+    }
+  }
+  lineas.push('');
   lineas.push('_Armado con Planificador de comida_');
   return lineas.join('\n');
 }
@@ -1300,7 +1338,15 @@ async function init() {
   document.addEventListener('keydown', onKeydown);
   // si una imagen no carga (sin red / falta el archivo), se oculta y queda el fondo del contenedor
   document.addEventListener('error', (e) => {
-    if (e.target && e.target.tagName === 'IMG') e.target.classList.add('img-rota');
+    const el = e.target;
+    if (!el || el.tagName !== 'IMG') return;
+    const fb = el.dataset && el.dataset.fallback;
+    if (fb) {                                          // receta sin imagen propia -> foto del tipo de comida
+      el.removeAttribute('data-fallback');
+      el.src = fb;
+      return;
+    }
+    el.classList.add('img-rota');
   }, true);
 
   try {
