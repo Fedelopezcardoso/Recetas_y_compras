@@ -848,14 +848,27 @@ body.modal-open { overflow: hidden; }
 
 .ings { list-style: none; margin: 0 0 4px; padding: 0; }
 .ings li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 14px;
   padding: 10px 0;
   border-bottom: 1px dashed #26262E;
   font-size: 14.5px;
 }
+.ing-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+}
+.ing-alerta {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #FCD34D;
+  background: rgba(245, 158, 11, .09);
+  border: 1px solid rgba(245, 158, 11, .25);
+  border-radius: 10px;
+  padding: 6px 9px;
+}
+.nutri-fuente { margin: 8px 0 0; font-size: 10.5px; line-height: 1.35; color: #8C8471; }
 .ing-cant {
   color: #FB7185;
   font-weight: 700;
@@ -1126,4 +1139,51 @@ code {
   .heladera-lista { max-height: 320px; }
   .nutri-grid { gap: 10px; }
 }
+
+/* ---- objetivo calórico ---- */
+.chips-grid--obj { grid-template-columns: 1fr 1fr; }
+.chip--obj {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 66px;
+  padding: 12px 14px;
+}
+.chip-unit { font-size: 11px; color: var(--muted); }
+.chip--obj.is-on .chip-unit { color: #FBC6CF; }
+
+.card--obj { margin-top: 14px; padding: 16px; }
+.obj-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.campo--num {
+  width: 120px;
+  min-height: 0;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  resize: none;
+}
+.obj-unit { font-size: 12.5px; color: var(--muted); line-height: 1.25; }
+
+.obj-res {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 158, 11, .3);
+  background: rgba(245, 158, 11, .09);
+}
+.obj-res.is-ok { border-color: rgba(34, 197, 94, .32); background: rgba(34, 197, 94, .08); }
+.obj-res-ico { font-size: 17px; line-height: 1.2; flex: 0 0 auto; }
+.obj-res-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.obj-res-txt b { font-size: 13.5px; font-weight: 700; color: #F1F1F5; }
+.obj-res-txt small { font-size: 11.5px; line-height: 1.35; color: #C9C9D3; }
+
+.dia-kcal.is-ok { color: #86EFAC; border-color: rgba(34, 197, 94, .35); background: rgba(34, 197, 94, .1); }
+.dia-kcal.is-far { color: #FCD34D; border-color: rgba(245, 158, 11, .35); background: rgba(245, 158, 11, .1); }
 

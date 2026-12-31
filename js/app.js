@@ -4,7 +4,7 @@
 import {
   COMIDAS, NOMBRE_COMIDA, ETIQUETAS, TIPOS_COMIDA, RESTRICCIONES, CATEGORIAS,
   generatePlan, swapMeal, intercambiarComida, buildShoppingList, resumenHeladera,
-  scaleIngredientes, enriquecerRecetas, nutricionComida, nutricionDia, kcalDiaPromedio,
+  scaleIngredientes, enriquecerRecetas, nutricionComida, nutricionDia, kcalDiaPromedio, alertaIngrediente,
   porcionesEquivalentes, porcionNino, rangoEdad, fmtNum,
 } from './mealPlanner.js';
 
@@ -12,7 +12,7 @@ const LS_KEY = 'mealplanner.v1';
 const RECETAS_URL = './data/recipes.json';
 const NUTRICION_URL = './data/nutricion.json';
 const NS = 'http://www.w3.org/2000/svg';
-const PASOS = 5;
+const PASOS = 6;
 
 let RECETAS = [];
 let NUTRICION = null;
@@ -43,6 +43,7 @@ function estadoInicial() {
       tipos: ['mediterranea'], // la más sana: viene marcada por defecto
       restricciones: [],
       evitar: '',
+      objetivoKcal: null,      // kcal por persona y por día (null = sin objetivo)
       heladera: [],            // "lo que tengo en la heladera": nombres de ingredientes
     },
     plan: null,
@@ -82,6 +83,9 @@ function cargar() {
     if (!Array.isArray(estado.respuestas.tipos)) estado.respuestas.tipos = [];
     if (!Array.isArray(estado.respuestas.restricciones)) estado.respuestas.restricciones = [];
     if (!Array.isArray(estado.respuestas.heladera)) estado.respuestas.heladera = [];
+    estado.respuestas.objetivoKcal = (Number.isFinite(+estado.respuestas.objetivoKcal) && +estado.respuestas.objetivoKcal >= 1200)
+      ? Math.min(3500, Math.round(+estado.respuestas.objetivoKcal / 10) * 10)
+      : null;
     if (estado.plan && !Array.isArray(estado.plan.heladera)) estado.plan.heladera = estado.respuestas.heladera.slice();
     estado.respuestas.hayNinos = estado.respuestas.ninos.length > 0;
     estado.respuestas.adultos = Math.min(12, Math.max(1, Number(estado.respuestas.adultos) || 2));
@@ -117,9 +121,10 @@ function htmlWizard() {
   ultimoPasoRender = paso;
   const contenido = paso === 1 ? paso1()
     : paso === 2 ? paso2()
-    : paso === 3 ? paso3()
-    : paso === 4 ? paso4()
-    : paso5();
+    : paso === 3 ? pasoObjetivo()
+    : paso === 4 ? pasoEnfoque()
+    : paso === 5 ? pasoTipos()
+    : pasoRestricciones();
   return `
     <div class="progress" aria-hidden="true"><span style="width:${(paso / PASOS) * 100}%"></span></div>
     <main class="paso ${esNuevo ? 'paso--in' : ''}">
@@ -140,7 +145,7 @@ function htmlWizard() {
 function paso1() {
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 1 de 5</span>
+      <span class="eyebrow">Paso 1 de ${PASOS}</span>
       <h1>¿Para cuántos cocinas?</h1>
       <p class="sub">Ajustamos cada receta y la lista de compras a las porciones reales.</p>
     </header>
@@ -352,7 +357,7 @@ function paso2() {
   const d = estado.respuestas.dias;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 2 de 5</span>
+      <span class="eyebrow">Paso 2 de ${PASOS}</span>
       <h1>¿Para cuántos días vas a comprar?</h1>
       <p class="sub">Armamos 3 comidas por día: desayuno, almuerzo y cena.</p>
     </header>
@@ -384,13 +389,57 @@ function paso2() {
     </div>`;
 }
 
-/* ------------------------------------------------------------- paso 3 */
+/* ------------------------------------------------- objetivo calórico */
 
-function paso3() {
+const OBJETIVOS = [1600, 1800, 2000, 2200];
+
+function textoObjetivo(valor) {
+  if (!valor) return 'Sin objetivo: armamos un menú variado sin apuntar a un número.';
+  return `Vamos a buscar que cada día sume ≈ ${valor.toLocaleString('es-AR')} kcal por persona (desayuno + almuerzo + cena).`;
+}
+
+function pasoObjetivo() {
+  const obj = estado.respuestas.objetivoKcal;
+  const esCustom = obj !== null && !OBJETIVOS.includes(obj);
+  return `
+    <header class="paso-head">
+      <span class="eyebrow">Paso 3 de ${PASOS}</span>
+      <h1>¿Tenés un objetivo calórico?</h1>
+      <p class="sub">Por persona y por día. Es opcional: si no tenés uno, no apuntamos a ningún número.</p>
+    </header>
+
+    <div class="chips-grid chips-grid--obj">
+      <button class="chip chip--obj ${obj === null ? 'is-on' : ''}" data-action="obj" data-obj="" aria-pressed="${obj === null}">
+        <span class="chip-nombre">Sin objetivo</span>
+      </button>
+      ${OBJETIVOS.map((n) => `
+        <button class="chip chip--obj ${obj === n ? 'is-on' : ''}" data-action="obj" data-obj="${n}" aria-pressed="${obj === n}">
+          <span class="chip-nombre">${n.toLocaleString('es-AR')}</span>
+          <span class="chip-unit">kcal/día</span>
+        </button>`).join('')}
+    </div>
+
+    <section class="card card--obj">
+      <label class="fila-titulo" for="obj-input">Otro valor</label>
+      <div class="obj-row">
+        <input id="obj-input" class="campo campo--num" type="number" inputmode="numeric" min="1200" max="3500" step="50"
+               placeholder="2000" value="${esCustom ? obj : ''}" aria-label="Objetivo calórico personalizado">
+        <span class="obj-unit">kcal por persona / día</span>
+      </div>
+      <p class="hint">Entre 1.200 y 3.500 kcal. Referencia orientativa: 1.800–2.200 para un adulto promedio. Si tenés una indicación médica o nutricional, usá ese número.</p>
+    </section>
+
+    <p class="nota" id="obj-nota">${textoObjetivo(obj)}</p>
+    <p class="nota">El plan cubre las tres comidas principales (no incluye colaciones). Las porciones de los chicos se escalan solas.</p>`;
+}
+
+/* ------------------------------------------------------------- paso 4 */
+
+function pasoEnfoque() {
   const sel = estado.respuestas.enfoque;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 3 de 5</span>
+      <span class="eyebrow">Paso 4 de ${PASOS}</span>
       <h1>¿Cuál es tu enfoque?</h1>
       <p class="sub">Elegí uno: define qué recetas priorizamos en todo el plan.</p>
     </header>
@@ -408,11 +457,11 @@ function paso3() {
 
 const ORDEN_TIPOS = ['mediterranea', 'casera', 'argentina', 'asiatica', 'vegetariana', 'bajocarbo'];
 
-function paso4() {
+function pasoTipos() {
   const sel = estado.respuestas.tipos;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 4 de 5</span>
+      <span class="eyebrow">Paso 5 de ${PASOS}</span>
       <h1>¿Qué tipo de comida preferís?</h1>
       <p class="sub">Podés elegir varias. La mediterránea viene marcada porque es la más equilibrada y saludable.</p>
     </header>
@@ -439,11 +488,11 @@ function textoNotaTipos(sel) {
 
 /* ------------------------------------------------------------- paso 5 */
 
-function paso5() {
+function pasoRestricciones() {
   const r = estado.respuestas;
   return `
     <header class="paso-head">
-      <span class="eyebrow">Paso 5 de 5</span>
+      <span class="eyebrow">Paso 6 de ${PASOS}</span>
       <h1>Restricciones y preferencias</h1>
       <p class="sub">Las restricciones se respetan siempre. Si falta variedad, primero relajamos el estilo de cocina.</p>
     </header>
@@ -553,6 +602,7 @@ function htmlResultados() {
         <span class="pill">${enf.emoji} ${enf.nombre}</span>
         ${kcalDia ? `<span class="pill pill--kcal" title="Promedio por persona, por día">🔥 ≈ ${kcalDia.toLocaleString('es-AR')} kcal/día</span>` : ''}
       </div>
+      ${p.objetivoKcal ? htmlObjetivoResumen(p) : ''}
     </div>
 
     <div class="tabs" role="tablist">
@@ -567,16 +617,39 @@ function htmlResultados() {
     </main>`;
 }
 
+function htmlObjetivoResumen(p) {
+  const b = p.balance;
+  const prom = b && b.promedio ? b.promedio : kcalDiaPromedio(p);
+  const ok = !!(b && b.logrado);
+  const objetivo = p.objetivoKcal.toLocaleString('es-AR');
+  const desvio = b ? String(b.desvioMax).replace('.', ',') : '';
+  return `
+    <div class="obj-res ${ok ? 'is-ok' : 'is-far'}">
+      <span class="obj-res-ico" aria-hidden="true">${ok ? '🎯' : '⚠️'}</span>
+      <div class="obj-res-txt">
+        <b>Objetivo ${objetivo} kcal/día por persona</b>
+        <small>${ok
+          ? `Promedio del plan ${prom.toLocaleString('es-AR')} kcal · diferencia máxima ${desvio} % entre días.`
+          : `Con estos filtros el plan queda en ~${prom.toLocaleString('es-AR')} kcal/día: no llega al objetivo. Probá quitar filtros o bajar el objetivo.`}</small>
+      </div>
+    </div>`;
+}
+
 function htmlMenu() {
   const p = estado.plan;
-  const avisos = (p.avisos || []).map((a) => `<div class="aviso">⚠️ ${esc(a)}</div>`).join('');
+  // el "No llega a X kcal" ya se muestra en el recuadro del objetivo
+  const avisos = (p.avisos || [])
+    .filter((a) => !(p.objetivoKcal && /^No llega a /.test(a)))
+    .map((a) => `<div class="aviso">⚠️ ${esc(a)}</div>`).join('');
   const dias = p.menu.map((d) => {
     const nd = nutricionDia(d);
+    const nb = p.balance && p.balance.dias ? p.balance.dias.find((x) => x.dia === d.dia) : null;
+    const clase = nb ? (Math.abs(nb.desvio) <= 10 ? ' is-ok' : ' is-far') : '';
     return `
     <section class="dia">
       <div class="dia-head">
         <h2>Día ${d.dia}</h2>
-        ${nd ? `<span class="dia-kcal" title="Por persona">🔥 ${nd.kcal.toLocaleString('es-AR')} kcal</span>` : ''}
+        ${nd ? `<span class="dia-kcal${clase}" title="Por persona${p.objetivoKcal ? ` · objetivo ${p.objetivoKcal} kcal` : ''}">🔥 ${nd.kcal.toLocaleString('es-AR')}${p.objetivoKcal ? ` / ${p.objetivoKcal.toLocaleString('es-AR')}` : ''} kcal</span>` : ''}
         <span class="dia-line"></span>
       </div>
       <div class="dia-grid">
@@ -713,6 +786,7 @@ function htmlModalReceta() {
                 <div class="nutri-item"><b>${n.gras} g</b><small>grasas</small></div>
               </div>
               <p class="nutri-nota">Total para ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}: ≈ ${total.kcal.toLocaleString('es-AR')} kcal · ${total.prot} g prot · ${total.carb} g carb · ${total.gras} g grasa</p>
+              <p class="nutri-fuente">Valores de USDA FoodData Central. Porción = adulto estándar; puede variar ±10–15 % según marca y cocción.</p>
             </div>` : ''}
 
           ${p.menu.length > 1 ? `
@@ -725,7 +799,10 @@ function htmlModalReceta() {
 
           <h4 class="sec-title">Ingredientes <small>para ${fmtNum(porciones)} ${porciones === 1 ? 'porción' : 'porciones'}</small></h4>
           <ul class="ings">
-            ${ings.map((i) => `<li><span class="ing-nombre">${esc(i.nombre)}</span><span class="ing-cant">${i.texto}</span></li>`).join('')}
+            ${ings.map((i) => {
+              const alerta = alertaIngrediente(i.nombre);
+              return `<li><div class="ing-main"><span class="ing-nombre">${esc(i.nombre)}</span><span class="ing-cant">${i.texto}</span></div>${alerta ? `<div class="ing-alerta">⚠️ ${esc(alerta)}</div>` : ''}</li>`;
+            }).join('')}
           </ul>
 
           <h4 class="sec-title">Preparación</h4>
@@ -811,7 +888,16 @@ function onAppClick(ev) {
     case 'dias-menos': r.dias = Math.max(1, r.dias - 1); guardar(); render(); break;
     case 'dias-mas': r.dias = Math.min(14, r.dias + 1); guardar(); render(); break;
 
-    /* paso 3 */
+    /* paso 3: objetivo calórico */
+    case 'obj': {
+      const v = el.dataset.obj;
+      r.objetivoKcal = v === '' ? null : Number(v);
+      guardar();
+      render();
+      break;
+    }
+
+    /* paso 4 */
     case 'enfoque':
       r.enfoque = el.dataset.enfoque;
       $$('.opcion').forEach((o) => {
@@ -891,6 +977,19 @@ function onAppInput(ev) {
     guardar();
   }
   if (ev.target.id === 'heladera-buscar') filtrarHeladera(ev.target.value);
+  if (ev.target.id === 'obj-input') {
+    const v = ev.target.value === '' ? null : Number(ev.target.value);
+    const valido = v !== null && Number.isFinite(v) && v >= 1200 && v <= 3500;
+    estado.respuestas.objetivoKcal = valido ? Math.round(v / 10) * 10 : null;
+    const nota = $('#obj-nota');
+    if (nota) nota.textContent = textoObjetivo(estado.respuestas.objetivoKcal);
+    $$('.chip--obj').forEach((c) => {
+      const on = c.dataset.obj === '' ? estado.respuestas.objetivoKcal === null : Number(c.dataset.obj) === estado.respuestas.objetivoKcal;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+    guardar();
+  }
 }
 
 function onKeydown(ev) {

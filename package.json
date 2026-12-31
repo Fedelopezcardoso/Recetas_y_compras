@@ -6,6 +6,8 @@
   "description": "MVP mobile-first para planificar comidas y generar la lista de compras",
   "scripts": {
     "serve": "python3 -m http.server 8000",
-    "test": "node scripts/test-plan.mjs"
+    "test": "node scripts/test-plan.mjs",
+    "verify": "node scripts/verificar-datos.mjs",
+    "audit:usda": "python3 scripts/auditoria-usda.py"
   }
 }

@@ -10,6 +10,7 @@
    "tags": [
     "economico",
     "rapido",
+    "liviano",
     "equilibrado",
     "mealprep"
    ],
@@ -189,6 +190,7 @@
    "tags": [
     "economico",
     "rapido",
+    "liviano",
     "equilibrado"
    ],
    "tipos": [
@@ -243,7 +245,6 @@
    "tiempo": 10,
    "tags": [
     "rapido",
-    "proteico",
     "liviano"
    ],
    "tipos": [
@@ -291,9 +292,9 @@
    "nombre": "Smoothie de banana, avena y maní",
    "tiempo": 5,
    "tags": [
-    "rapido",
     "economico",
-    "proteico"
+    "rapido",
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -345,6 +346,8 @@
    "nombre": "Panqueques de avena y huevo",
    "tiempo": 15,
    "tags": [
+    "rapido",
+    "liviano",
     "equilibrado",
     "mealprep"
    ],
@@ -409,8 +412,7 @@
    "nombre": "Omelette de queso y tomate",
    "tiempo": 10,
    "tags": [
-    "rapido",
-    "proteico"
+    "rapido"
    ],
    "tipos": [
     "casera",
@@ -467,8 +469,8 @@
    "nombre": "Ensalada de frutas con yogur",
    "tiempo": 8,
    "tags": [
-    "liviano",
     "rapido",
+    "liviano",
     "equilibrado"
    ],
    "tipos": [
@@ -521,8 +523,10 @@
    "nombre": "Tostada caliente de jamón y queso",
    "tiempo": 8,
    "tags": [
+    "economico",
     "rapido",
-    "economico"
+    "proteico",
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -576,6 +580,7 @@
    "tiempo": 20,
    "tags": [
     "economico",
+    "rapido",
     "equilibrado"
    ],
    "tipos": [
@@ -624,10 +629,10 @@
    "nombre": "Pudding de chía con frutillas",
    "tiempo": 5,
    "tags": [
-    "liviano",
     "rapido",
-    "mealprep",
-    "equilibrado"
+    "liviano",
+    "equilibrado",
+    "mealprep"
    ],
    "tipos": [
     "casera",
@@ -674,8 +679,9 @@
    "nombre": "Tostada con ricota y miel",
    "tiempo": 5,
    "tags": [
+    "economico",
     "rapido",
-    "economico"
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -718,8 +724,8 @@
    "nombre": "Huevos revueltos con panceta",
    "tiempo": 10,
    "tags": [
-    "proteico",
-    "rapido"
+    "rapido",
+    "proteico"
    ],
    "tipos": [
     "casera",
@@ -816,9 +822,9 @@
    "nombre": "Muffins de huevo y verduras",
    "tiempo": 20,
    "tags": [
-    "proteico",
-    "mealprep",
-    "liviano"
+    "rapido",
+    "liviano",
+    "mealprep"
    ],
    "tipos": [
     "casera",
@@ -876,9 +882,9 @@
    "nombre": "Smoothie verde de banana y espinaca",
    "tiempo": 5,
    "tags": [
-    "liviano",
+    "economico",
     "rapido",
-    "economico"
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -928,8 +934,9 @@
    "nombre": "Huevos al horno con papa y morrón",
    "tiempo": 25,
    "tags": [
-    "proteico",
     "economico",
+    "rapido",
+    "liviano",
     "mealprep"
    ],
    "tipos": [
@@ -984,6 +991,8 @@
    "tiempo": 15,
    "tags": [
     "economico",
+    "rapido",
+    "liviano",
     "equilibrado"
    ],
    "tipos": [
@@ -1035,9 +1044,9 @@
    "nombre": "Revuelto asiático de arroz y huevo",
    "tiempo": 12,
    "tags": [
-    "rapido",
     "economico",
-    "proteico"
+    "rapido",
+    "liviano"
    ],
    "tipos": [
     "asiatica",
@@ -1100,6 +1109,8 @@
    "tiempo": 18,
    "tags": [
     "economico",
+    "rapido",
+    "liviano",
     "equilibrado",
     "mealprep"
    ],
@@ -1151,9 +1162,10 @@
    "nombre": "Shakshuka de huevos en tomate",
    "tiempo": 20,
    "tags": [
-    "proteico",
-    "equilibrado",
-    "economico"
+    "economico",
+    "rapido",
+    "liviano",
+    "equilibrado"
    ],
    "tipos": [
     "mediterranea",
@@ -1214,9 +1226,10 @@
    "nombre": "Bowl de arroz con atún, palta y soja",
    "tiempo": 15,
    "tags": [
+    "rapido",
     "proteico",
-    "equilibrado",
-    "rapido"
+    "liviano",
+    "equilibrado"
    ],
    "tipos": [
     "asiatica",
@@ -1279,8 +1292,7 @@
    "tiempo": 8,
    "tags": [
     "rapido",
-    "liviano",
-    "proteico"
+    "liviano"
    ],
    "tipos": [
     "mediterranea",
@@ -1335,9 +1347,8 @@
    "nombre": "Tofu revuelto con morrón y jengibre",
    "tiempo": 12,
    "tags": [
-    "proteico",
-    "liviano",
-    "rapido"
+    "rapido",
+    "liviano"
    ],
    "tipos": [
     "asiatica",
@@ -1394,9 +1405,9 @@
    "nombre": "Ensalada de frutas cítrica",
    "tiempo": 8,
    "tags": [
-    "liviano",
+    "economico",
     "rapido",
-    "economico"
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -1445,8 +1456,9 @@
    "nombre": "Milanesa de carne con puré",
    "tiempo": 40,
    "tags": [
-    "equilibrado",
-    "economico"
+    "economico",
+    "proteico",
+    "equilibrado"
    ],
    "tipos": [
     "casera",
@@ -1521,8 +1533,8 @@
    "nombre": "Pollo al horno con papas y zanahoria",
    "tiempo": 45,
    "tags": [
-    "proteico",
     "economico",
+    "proteico",
     "equilibrado",
     "mealprep"
    ],
@@ -1594,8 +1606,9 @@
    "tiempo": 50,
    "tags": [
     "economico",
-    "mealprep",
-    "equilibrado"
+    "proteico",
+    "equilibrado",
+    "mealprep"
    ],
    "tipos": [
     "casera",
@@ -1672,9 +1685,8 @@
    "nombre": "Ensalada de garbanzos, tomate y pepino",
    "tiempo": 10,
    "tags": [
-    "rapido",
-    "liviano",
     "economico",
+    "rapido",
     "mealprep"
    ],
    "tipos": [
@@ -1740,8 +1752,8 @@
    "tags": [
     "rapido",
     "proteico",
-    "mealprep",
-    "equilibrado"
+    "equilibrado",
+    "mealprep"
    ],
    "tipos": [
     "asiatica",
@@ -1820,8 +1832,9 @@
    "tiempo": 45,
    "tags": [
     "economico",
-    "mealprep",
-    "equilibrado"
+    "proteico",
+    "equilibrado",
+    "mealprep"
    ],
    "tipos": [
     "casera",
@@ -1894,9 +1907,9 @@
    "nombre": "Ensalada César con pollo",
    "tiempo": 15,
    "tags": [
+    "rapido",
     "proteico",
-    "liviano",
-    "rapido"
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -1971,6 +1984,8 @@
    "nombre": "Arroz con pollo al curry",
    "tiempo": 30,
    "tags": [
+    "rapido",
+    "proteico",
     "equilibrado",
     "mealprep"
    ],
@@ -2041,9 +2056,9 @@
    "nombre": "Bowl de quinoa con huevo y palta",
    "tiempo": 20,
    "tags": [
+    "rapido",
     "proteico",
     "equilibrado",
-    "liviano",
     "mealprep"
    ],
    "tipos": [
@@ -2111,6 +2126,7 @@
    "tiempo": 30,
    "tags": [
     "economico",
+    "rapido",
     "proteico"
    ],
    "tipos": [
@@ -2186,6 +2202,8 @@
    "tiempo": 30,
    "tags": [
     "economico",
+    "rapido",
+    "proteico",
     "equilibrado"
    ],
    "tipos": [
@@ -2251,8 +2269,8 @@
    "nombre": "Salteado de tofu y verduras con fideos de arroz",
    "tiempo": 25,
    "tags": [
-    "liviano",
-    "rapido"
+    "rapido",
+    "proteico"
    ],
    "tipos": [
     "asiatica",
@@ -2321,11 +2339,11 @@
    "nombre": "Ensalada de atún, arroz y huevo",
    "tiempo": 20,
    "tags": [
-    "proteico",
     "economico",
     "rapido",
-    "mealprep",
-    "liviano"
+    "proteico",
+    "liviano",
+    "mealprep"
    ],
    "tipos": [
     "casera",
@@ -2388,6 +2406,8 @@
    "tiempo": 30,
    "tags": [
     "economico",
+    "rapido",
+    "proteico",
     "equilibrado"
    ],
    "tipos": [
@@ -2445,9 +2465,8 @@
    "nombre": "Bife a la plancha con ensalada mixta",
    "tiempo": 15,
    "tags": [
-    "proteico",
-    "liviano",
-    "rapido"
+    "rapido",
+    "proteico"
    ],
    "tipos": [
     "casera",
@@ -2505,6 +2524,7 @@
    "tiempo": 15,
    "tags": [
     "rapido",
+    "proteico",
     "liviano"
    ],
    "tipos": [
@@ -2561,7 +2581,7 @@
    "tiempo": 25,
    "tags": [
     "economico",
-    "liviano",
+    "rapido",
     "mealprep"
    ],
    "tipos": [
@@ -2631,6 +2651,7 @@
    "tiempo": 30,
    "tags": [
     "economico",
+    "rapido",
     "equilibrado",
     "mealprep"
    ],
@@ -2681,6 +2702,7 @@
    "tiempo": 20,
    "tags": [
     "rapido",
+    "proteico",
     "equilibrado"
    ],
    "tipos": [
@@ -2753,6 +2775,7 @@
    "nombre": "Pollo al limón con brócoli y arroz integral",
    "tiempo": 30,
    "tags": [
+    "rapido",
     "proteico",
     "equilibrado",
     "mealprep"
@@ -2812,6 +2835,7 @@
    "tiempo": 30,
    "tags": [
     "economico",
+    "rapido",
     "liviano"
    ],
    "tipos": [
@@ -2862,7 +2886,10 @@
      "nombre": "Caldo de verduras (cubito)",
      "cantidad": 1,
      "unidad": "unidad",
-     "categoria": "almacen"
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
     },
     {
      "nombre": "Aceite de oliva",
@@ -2883,9 +2910,8 @@
    "nombre": "Hummus con bastones de verduras y pan pita",
    "tiempo": 10,
    "tags": [
-    "rapido",
-    "liviano",
-    "economico"
+    "economico",
+    "rapido"
    ],
    "tipos": [
     "mediterranea",
@@ -2950,9 +2976,9 @@
    "nombre": "Ensalada de pollo, rúcula y parmesano",
    "tiempo": 15,
    "tags": [
+    "rapido",
     "proteico",
-    "liviano",
-    "rapido"
+    "liviano"
    ],
    "tipos": [
     "mediterranea",
@@ -3012,8 +3038,8 @@
    "nombre": "Salteado de carne y brócoli",
    "tiempo": 20,
    "tags": [
-    "proteico",
-    "rapido"
+    "rapido",
+    "proteico"
    ],
    "tipos": [
     "casera",
@@ -3075,9 +3101,8 @@
    "nombre": "Ensalada de pollo con palta y huevo",
    "tiempo": 15,
    "tags": [
-    "proteico",
-    "liviano",
-    "rapido"
+    "rapido",
+    "proteico"
    ],
    "tipos": [
     "casera",
@@ -3142,9 +3167,9 @@
    "nombre": "Revuelto de zapallitos con huevo",
    "tiempo": 15,
    "tags": [
-    "liviano",
+    "economico",
     "rapido",
-    "economico"
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -3193,8 +3218,9 @@
    "nombre": "Sopa de zapallo y jengibre",
    "tiempo": 30,
    "tags": [
-    "liviano",
-    "economico"
+    "economico",
+    "rapido",
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -3224,7 +3250,10 @@
      "nombre": "Caldo de verduras (cubito)",
      "cantidad": 1,
      "unidad": "unidad",
-     "categoria": "almacen"
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
     },
     {
      "nombre": "Aceite de oliva",
@@ -3300,9 +3329,7 @@
    "nombre": "Tortilla de espinaca y queso",
    "tiempo": 15,
    "tags": [
-    "rapido",
-    "proteico",
-    "liviano"
+    "rapido"
    ],
    "tipos": [
     "casera",
@@ -3353,8 +3380,8 @@
    "nombre": "Salteado de champiñones y verduras",
    "tiempo": 20,
    "tags": [
-    "liviano",
-    "rapido"
+    "rapido",
+    "liviano"
    ],
    "tipos": [
     "asiatica",
@@ -3414,6 +3441,7 @@
    "nombre": "Merluza al horno con verduras",
    "tiempo": 30,
    "tags": [
+    "rapido",
     "proteico",
     "liviano",
     "equilibrado"
@@ -3475,9 +3503,9 @@
    "nombre": "Tacos de carne con palta",
    "tiempo": 20,
    "tags": [
+    "rapido",
     "proteico",
-    "equilibrado",
-    "rapido"
+    "equilibrado"
    ],
    "tipos": [
     "casera"
@@ -3539,7 +3567,6 @@
    "tiempo": 40,
    "tags": [
     "proteico",
-    "liviano",
     "equilibrado"
    ],
    "tipos": [
@@ -3598,6 +3625,7 @@
    "tiempo": 30,
    "tags": [
     "economico",
+    "rapido",
     "equilibrado"
    ],
    "tipos": [
@@ -3699,7 +3727,10 @@
      "nombre": "Caldo de verduras (cubito)",
      "cantidad": 1,
      "unidad": "unidad",
-     "categoria": "almacen"
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
     },
     {
      "nombre": "Queso parmesano",
@@ -3740,8 +3771,9 @@
    "tiempo": 45,
    "tags": [
     "economico",
-    "mealprep",
-    "equilibrado"
+    "proteico",
+    "equilibrado",
+    "mealprep"
    ],
    "tipos": [
     "casera",
@@ -3809,7 +3841,7 @@
    "nombre": "Ensalada caprese con pollo",
    "tiempo": 15,
    "tags": [
-    "liviano",
+    "rapido",
     "proteico",
     "equilibrado"
    ],
@@ -3866,6 +3898,8 @@
    "tiempo": 25,
    "tags": [
     "economico",
+    "rapido",
+    "proteico",
     "equilibrado"
    ],
    "tipos": [
@@ -4052,9 +4086,8 @@
    "nombre": "Ensalada de rúcula, tomate y huevo duro",
    "tiempo": 12,
    "tags": [
-    "liviano",
     "rapido",
-    "proteico"
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -4110,7 +4143,8 @@
    "tiempo": 25,
    "tags": [
     "economico",
-    "rapido"
+    "rapido",
+    "liviano"
    ],
    "tipos": [
     "casera",
@@ -4170,9 +4204,9 @@
    "nombre": "Tofu salteado con brócoli",
    "tiempo": 20,
    "tags": [
+    "rapido",
     "proteico",
-    "liviano",
-    "rapido"
+    "liviano"
    ],
    "tipos": [
     "asiatica",
@@ -4232,6 +4266,7 @@
    "nombre": "Zapallitos rellenos de carne",
    "tiempo": 45,
    "tags": [
+    "proteico",
     "equilibrado",
     "mealprep"
    ],
@@ -4300,6 +4335,7 @@
    "tiempo": 35,
    "tags": [
     "proteico",
+    "liviano",
     "equilibrado"
    ],
    "tipos": [
@@ -4428,8 +4464,9 @@
    "nombre": "Pollo teriyaki con arroz y brócoli",
    "tiempo": 30,
    "tags": [
-    "equilibrado",
-    "proteico"
+    "rapido",
+    "proteico",
+    "equilibrado"
    ],
    "tipos": [
     "asiatica",
@@ -4495,8 +4532,8 @@
    "nombre": "Sopa de pollo y arroz",
    "tiempo": 40,
    "tags": [
-    "liviano",
     "economico",
+    "proteico",
     "mealprep"
    ],
    "tipos": [
@@ -4538,7 +4575,10 @@
      "nombre": "Caldo de verduras (cubito)",
      "cantidad": 1,
      "unidad": "unidad",
-     "categoria": "almacen"
+     "categoria": "almacen",
+     "alergenos": [
+      "gluten"
+     ]
     },
     {
      "nombre": "Perejil",
@@ -4557,6 +4597,301 @@
     "Rehogá cebolla, zanahoria y apio con el aceite.",
     "Sumá el pollo, el caldo y 1 litro de agua; cociná 20 minutos.",
     "Agregá el arroz y cociná 12 minutos más; terminá con perejil."
+   ]
+  },
+  {
+   "id": "des-27",
+   "tipo": "desayuno",
+   "nombre": "Revuelto de tres huevos con queso y tomate",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "proteico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "vegetariana",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 3,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Queso fresco",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Tomate",
+     "cantidad": 1,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Batí los tres huevos con el orégano y una pizca de sal.",
+    "Volcalos en la sartén con el aceite a fuego bajo y revolvé hasta que cuajen cremosos.",
+    "Serví con el queso fresco en cubos y el tomate en rodajas."
+   ]
+  },
+  {
+   "id": "des-28",
+   "tipo": "desayuno",
+   "nombre": "Omelette de tres huevos con jamón y queso",
+   "tiempo": 10,
+   "tags": [
+    "rapido",
+    "proteico"
+   ],
+   "tipos": [
+    "casera",
+    "bajocarbo"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Huevo",
+     "cantidad": 3,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Jamón cocido",
+     "cantidad": 50,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "cerdo"
+     ]
+    },
+    {
+     "nombre": "Queso muzzarella",
+     "cantidad": 40,
+     "unidad": "g",
+     "categoria": "lacteos",
+     "alergenos": [
+      "lactosa"
+     ]
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Batí los huevos con sal y pimienta.",
+    "Volcá en la sartén con el aceite, cociná 2 minutos y rellená con jamón y queso.",
+    "Doblá y cociná 1 minuto más."
+   ]
+  },
+  {
+   "id": "des-29",
+   "tipo": "desayuno",
+   "nombre": "Tostadas con atún, huevo y palta",
+   "tiempo": 12,
+   "tags": [
+    "rapido",
+    "proteico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "mediterranea"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pan integral",
+     "cantidad": 70,
+     "unidad": "g",
+     "categoria": "panaderia",
+     "alergenos": [
+      "gluten"
+     ]
+    },
+    {
+     "nombre": "Atún al natural",
+     "cantidad": 80,
+     "unidad": "g",
+     "categoria": "carnes",
+     "alergenos": [
+      "mariscos"
+     ]
+    },
+    {
+     "nombre": "Huevo",
+     "cantidad": 2,
+     "unidad": "unidad",
+     "categoria": "lacteos",
+     "alergenos": [
+      "huevo"
+     ]
+    },
+    {
+     "nombre": "Palta",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Tostá el pan y pisá la palta con el limón.",
+    "Herví los huevos 7 minutos y cortalos en mitades.",
+    "Armá las tostadas con palta, atún escurrido, huevo y un hilo de aceite."
+   ]
+  },
+  {
+   "id": "cen-25",
+   "tipo": "cena",
+   "nombre": "Salteado de pollo con papas y morrón",
+   "tiempo": 25,
+   "tags": [
+    "rapido",
+    "proteico"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Pollo (pata muslo)",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 200,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Morrón",
+     "cantidad": 60,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Cebolla",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Ajo",
+     "cantidad": 0.25,
+     "unidad": "unidad",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Pimentón",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    }
+   ],
+   "pasos": [
+    "Cortá la papa en cubos chicos y el pollo en tiras.",
+    "Dorá el pollo con el aceite, el ajo y el pimentón.",
+    "Sumá papa, morrón y cebolla; cociná tapado 15 minutos revolviendo de vez en cuando."
+   ]
+  },
+  {
+   "id": "cen-26",
+   "tipo": "cena",
+   "nombre": "Bife a la plancha con papas al horno",
+   "tiempo": 30,
+   "tags": [
+    "rapido",
+    "proteico",
+    "equilibrado"
+   ],
+   "tipos": [
+    "casera",
+    "argentina"
+   ],
+   "ingredientes": [
+    {
+     "nombre": "Bife de carne",
+     "cantidad": 150,
+     "unidad": "g",
+     "categoria": "carnes"
+    },
+    {
+     "nombre": "Papa",
+     "cantidad": 250,
+     "unidad": "g",
+     "categoria": "verduleria"
+    },
+    {
+     "nombre": "Aceite de oliva",
+     "cantidad": 1.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Orégano",
+     "cantidad": 0.5,
+     "unidad": "cda",
+     "categoria": "condimentos"
+    },
+    {
+     "nombre": "Limón",
+     "cantidad": 0.5,
+     "unidad": "unidad",
+     "categoria": "verduleria"
+    }
+   ],
+   "pasos": [
+    "Cortá la papa en bastones, mezclá con el aceite y el orégano y horneá 25 minutos a 200 °C.",
+    "Cociná el bife a la plancha 3 minutos por lado.",
+    "Serví con las papas y unas gotas de limón."
    ]
   }
  ]

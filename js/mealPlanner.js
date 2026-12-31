@@ -12,6 +12,7 @@
  *   generatePlan(prefs, recetas) -> Promise<Plan>
  *   swapMeal(plan, dia, tipo, recetas) -> Promise<{ plan, cambiada }>
  *   intercambiarComida(plan, diaA, diaB, tipo) -> { plan, cambiada }
+ *   alertaIngrediente(nombre) -> string|null    (avisos de rótulo para procesados)
  *   scaleIngredientes(receta, porciones) -> [{ nombre, cantidadEscalada, texto }]
  *   buildShoppingList(plan) -> [{ id, nombre, emoji, items:[{ key, nombre, texto }] }]
  *   resumenHeladera(plan) -> [{ nombre, texto }]   (lo que ya tenés y no se compra)
@@ -26,6 +27,8 @@
  * {
  *   id, creado, dias, enfoque, tipos: [], restricciones: [], evitar: [],
  *   heladera: [],   // ingredientes que el usuario ya tiene en casa
+ *   objetivoKcal: 2000 | null,   // kcal por persona (porción equivalente) y por día
+ *   balance: { objetivo, promedio, desvioMax, logrado, dias: [{ dia, kcal, desvio }] } | null,
  *   comensales: { adultos, ninos: [{edad}], porciones },
  *   menu: [ { dia: 1, comidas: { desayuno: <Receta>, almuerzo: <Receta>, cena: <Receta> } } ],
  *   avisos: []
@@ -53,13 +56,35 @@ export const COMIDAS = ['desayuno', 'almuerzo', 'cena'];
 export const NOMBRE_COMIDA = { desayuno: 'Desayuno', almuerzo: 'Almuerzo', cena: 'Cena' };
 
 export const ETIQUETAS = {
-  economico: { nombre: 'Económico', emoji: '💰', desc: 'Gastar menos y rendir la compra' },
-  rapido: { nombre: 'Rápido', emoji: '⚡', desc: 'Listo en menos de 30 min' },
-  proteico: { nombre: 'Alto en proteína', emoji: '💪', desc: 'Proteína en cada comida' },
-  liviano: { nombre: 'Liviano', emoji: '🥗', desc: 'Comidas suaves y digestivas' },
-  equilibrado: { nombre: 'Equilibrado', emoji: '⚖️', desc: 'Variado y balanceado' },
-  mealprep: { nombre: 'Meal prep', emoji: '🥡', desc: 'Cocinar y guardar porciones' },
+  // Criterios verificables (los chequea scripts/verificar-datos.mjs):
+  //   rapido   -> tiempo <= 30 min
+  //   proteico -> >= 25 g de proteína por porción
+  //   liviano  -> <= 620 kcal y <= 28 g de grasa por porción
+  // Editoriales (no medibles con los datos que tenemos):
+  //   economico (no hay precios), equilibrado, mealprep
+  economico: { nombre: 'Económico', emoji: '💰', desc: 'Ingredientes simples y baratos' },
+  rapido: { nombre: 'Rápido', emoji: '⚡', desc: 'Listo en 30 min o menos' },
+  proteico: { nombre: 'Alto en proteína', emoji: '💪', desc: '25 g de proteína o más por porción' },
+  liviano: { nombre: 'Liviano', emoji: '🥗', desc: 'Hasta 620 kcal y 28 g de grasa' },
+  equilibrado: { nombre: 'Equilibrado', emoji: '⚖️', desc: 'Variado, sin extremos' },
+  mealprep: { nombre: 'Meal prep', emoji: '🥡', desc: 'Se conserva y recalienta bien' },
 };
+
+/**
+ * Avisos de rótulo para procesados: el alérgeno no está garantizado por la receta
+ * (depende de la marca). Se muestran al lado del ingrediente en la receta.
+ */
+export const ALERTAS = {
+  'caldo de verduras (cubito)': 'Los cubitos comerciales suelen tener gluten y mucho sodio: si sos celíaco, usá uno sin TACC.',
+  'salsa de soja': 'Si sos celíaco, usá tamari (soja sin trigo).',
+  'chorizo': 'Algunas marcas agregan gluten o lactosa: revisá el rótulo.',
+  'jamon cocido': 'Algunas marcas agregan gluten o lactosa: revisá el rótulo.',
+  'mayonesa': 'Revisá que no tenga ingredientes no permitidos si hay alergia (lleva huevo).',
+};
+
+export function alertaIngrediente(nombre) {
+  return ALERTAS[norm(nombre)] || null;
+}
 
 export const TIPOS_COMIDA = {
   casera: { nombre: 'Casera', emoji: '🏠' },
@@ -216,6 +241,13 @@ function puntaje(r, ctx) {
     for (const ing of r.ingredientes || []) if (ctx.heladera.has(norm(ing.nombre))) enCasa += 1;
     if (enCasa) p += Math.min(4, enCasa * 1.2);
   }
+  // Objetivo calórico por persona y por día (opcional)
+  if (ctx.objetivoDia && r.nutricion) {
+    const desvio = Math.abs(ctx.baseDia + r.nutricion.kcal - ctx.objetivoDia) / ctx.objetivoDia;
+    if (desvio <= 0.05) p += 6;
+    else if (desvio <= 0.10) p += 4;
+    else if (desvio <= 0.15) p += 2;
+  }
   return p;
 }
 
@@ -312,6 +344,13 @@ export async function generatePlan(prefs, recetas) {
     menu.push({ dia, comidas });
   }
 
+  // Objetivo calórico por persona y por día (opcional)
+  const objetivoRaw = prefs.objetivoKcal;
+  const objetivoKcal = objetivoRaw === null || objetivoRaw === undefined || objetivoRaw === ''
+    ? null
+    : (Number.isFinite(+objetivoRaw) && +objetivoRaw >= 800 && +objetivoRaw <= 5000 ? Math.round(+objetivoRaw) : null);
+  const balance = objetivoKcal ? balancearMenu(menu, pool, { objetivo: objetivoKcal }) : null;
+
   const avisos = [];
   const escasos = COMIDAS.filter((c) => pool[c].length < dias * 2);
   if (escasos.length) {
@@ -319,6 +358,13 @@ export async function generatePlan(prefs, recetas) {
   }
   if (tipos.length && COMIDAS.some((c) => !pool[c].some((r) => r.tipos.some((t) => tipos.includes(t))))) {
     avisos.push('Para alguna comida no había recetas de tu estilo preferido: mezclamos otros estilos.');
+  }
+  if (balance && balance.sinDatos) {
+    avisos.push('No pudimos ajustar el objetivo calórico porque faltan datos nutricionales de las recetas.');
+  } else if (balance && !balance.logrado) {
+    avisos.push(`No llega a ${objetivoKcal} kcal/día con el banco actual y tus filtros: quedó en ~${balance.promedio} kcal/día.`);
+  } else if (balance && balance.repeticionesExtra > 0) {
+    avisos.push('Para acercarnos al objetivo calórico repetimos algunas recetas.');
   }
 
   return {
@@ -330,9 +376,101 @@ export async function generatePlan(prefs, recetas) {
     restricciones,
     evitar,
     heladera,
+    objetivoKcal,
+    balance,
     comensales,
     menu,
     avisos,
+  };
+}
+
+/* ------------------------------------------------- objetivo calórico */
+
+const kcalDe = (r) => (r && r.nutricion && Number.isFinite(r.nutricion.kcal) ? r.nutricion.kcal : null);
+
+/**
+ * Ajusta el menú ya generado para acercar cada día al objetivo calórico
+ * (por persona / porción equivalente). Sólo cambia recetas por otras del mismo
+ * tipo que ya pasaron los filtros duros, así que restricciones y evitados no se
+ * tocan. Fase 1 usa recetas que no están en el plan; fase 2 permite repetir
+ * (nunca en días adyacentes ni dos veces el mismo día) si hace falta.
+ */
+function balancearMenu(menu, pool, { objetivo, soloDias = null, protege = null }) {
+  const info = { objetivo, logrado: false, promedio: 0, desvioMax: 0, dias: [], repeticionesExtra: 0 };
+  if (!objetivo) return null;
+  const todosConDatos = menu.every((d) => COMIDAS.every((c) => kcalDe(d.comidas[c]) !== null));
+  if (!todosConDatos) return { ...info, sinDatos: true };
+
+  const tolerancia = Math.max(45, Math.round(objetivo * 0.05));
+  const candidatos = {};
+  for (const c of COMIDAS) candidatos[c] = pool[c].filter((r) => kcalDe(r) !== null);
+  const usos = new Map();
+  for (const d of menu) for (const c of COMIDAS) usos.set(d.comidas[c].id, (usos.get(d.comidas[c].id) || 0) + 1);
+
+  const kcalDia = (d) => COMIDAS.reduce((s, c) => s + kcalDe(d.comidas[c]), 0);
+
+  for (const dia of menu) {
+    if (soloDias && !soloDias.includes(dia.dia)) continue;
+    for (const fase of [1, 2]) {
+      for (let paso = 0; paso < 14; paso++) {
+        const actual = kcalDia(dia);
+        const desvio = Math.abs(actual - objetivo);
+        if (desvio <= tolerancia) break;
+
+        let mejor = null;
+        for (const c of COMIDAS) {
+          // no tocamos la comida que el usuario acaba de elegir a mano
+          if (protege && protege.dia === dia.dia && protege.tipo === c) continue;
+          const recetaActual = dia.comidas[c];
+          const kcalActual = kcalDe(recetaActual);
+          for (const cand of candidatos[c]) {
+            if (cand.id === recetaActual.id) continue;
+            const usada = usos.get(cand.id) || 0;
+            if (fase === 1 && usada > 0) continue;
+            if (fase === 2) {
+              if (COMIDAS.some((x) => dia.comidas[x].id === cand.id && x !== c)) continue;
+              const vecinos = menu.filter((d) => Math.abs(d.dia - dia.dia) === 1);
+              if (vecinos.some((v) => v.comidas[c].id === cand.id)) continue;
+            }
+            const nuevo = actual - kcalActual + kcalDe(cand);
+            const d2 = Math.abs(nuevo - objetivo);
+            if (d2 < desvio - 12 && (!mejor || d2 < mejor.d2)) mejor = { c, cand, d2, usada };
+          }
+        }
+        if (!mejor) break;
+        if (mejor.usada > 0) info.repeticionesExtra += 1;
+        const vieja = dia.comidas[mejor.c].id;
+        usos.set(vieja, Math.max(0, (usos.get(vieja) || 1) - 1));
+        usos.set(mejor.cand.id, (usos.get(mejor.cand.id) || 0) + 1);
+        dia.comidas = { ...dia.comidas, [mejor.c]: mejor.cand };
+      }
+      if (Math.abs(kcalDia(dia) - objetivo) <= tolerancia) break;
+    }
+  }
+
+  Object.assign(info, resumenBalance(menu, objetivo));
+  info.repeticionesExtra = info.repeticionesExtra || 0;
+  return info;
+}
+
+/** Resumen (sin mutar) de qué tan cerca quedó cada día del objetivo. */
+export function resumenBalance(menu, objetivo) {
+  let suma = 0;
+  let desvioMax = 0;
+  const dias = [];
+  for (const d of menu) {
+    const kcal = Math.round(COMIDAS.reduce((s, c) => s + (kcalDe(d.comidas[c]) || 0), 0));
+    const desvio = Math.round(((kcal - objetivo) / objetivo) * 1000) / 10;
+    dias.push({ dia: d.dia, kcal, desvio });
+    suma += kcal;
+    desvioMax = Math.max(desvioMax, Math.abs(desvio));
+  }
+  return {
+    objetivo,
+    promedio: Math.round(suma / menu.length),
+    desvioMax: Math.round(desvioMax * 10) / 10,
+    logrado: desvioMax <= 10,
+    dias,
   };
 }
 
@@ -362,6 +500,11 @@ export async function swapMeal(plan, dia, tipo, recetas) {
     enfoque: plan.enfoque,
     tipos: plan.tipos && plan.tipos.length ? plan.tipos : (actual && actual.tipos) || [],
     heladera: heladeraSet(plan),
+    // si el plan tiene objetivo calórico, preferimos sustitutos que no lo rompan
+    objetivoDia: plan.objetivoKcal || null,
+    baseDia: plan.objetivoKcal
+      ? COMIDAS.reduce((s, c) => s + (kcalDe(diaObj.comidas[c]) || 0), 0) - (kcalDe(actual) || 0)
+      : 0,
   };
 
   const nueva = elegir(candidatos, ctx);
@@ -373,6 +516,12 @@ export async function swapMeal(plan, dia, tipo, recetas) {
       d.dia === dia ? { ...d, comidas: { ...d.comidas, [tipo]: nueva } } : d
     ),
   };
+  // Si hay objetivo calórico, ajustamos las otras dos comidas de ese día
+  // (nunca la que el usuario acaba de elegir) para no romper el objetivo.
+  if (nuevoPlan.objetivoKcal) {
+    balancearMenu(nuevoPlan.menu, pool, { objetivo: nuevoPlan.objetivoKcal, soloDias: [dia], protege: { dia, tipo } });
+    nuevoPlan.balance = resumenBalance(nuevoPlan.menu, nuevoPlan.objetivoKcal);
+  }
   return { plan: nuevoPlan, cambiada: true };
 }
 
@@ -672,6 +821,8 @@ export function planDesdeJSON(data, prefs) {
       .map((t) => String(t).trim())
       .filter((t) => t.length >= 2),
     heladera: (Array.isArray(prefs.heladera) ? prefs.heladera : []).map((h) => String(h).trim()).filter(Boolean),
+    objetivoKcal: Number.isFinite(+prefs.objetivoKcal) && +prefs.objetivoKcal >= 800 ? Math.round(+prefs.objetivoKcal) : null,
+    balance: null,
     comensales,
     menu,
     avisos: ['Plan generado por IA: revisá ingredientes y alérgenos antes de comprar.'],

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   porcionesEquivalentes, porcionNino, fmtNum, formatearCantidad, scaleIngredientes,
   filtrarRecetas, generatePlan, swapMeal, buildShoppingList, resumenHeladera, intercambiarComida,
-  enriquecerRecetas, nutricionComida, nutricionDia, kcalDiaPromedio,
+  enriquecerRecetas, nutricionComida, nutricionDia, kcalDiaPromedio, alertaIngrediente, ETIQUETAS,
   construirPrompt, planDesdeJSON, RESTRICCIONES, COMIDAS, CATEGORIAS,
 } from '../js/mealPlanner.js';
 
@@ -305,7 +305,18 @@ await test('heladera: saca los ítems de la lista y los resume aparte', async ()
   assert.deepEqual(plan.heladera, ['Huevo', 'Tomate']);
   const flat = buildShoppingList(plan).flatMap((g) => g.items.map((i) => i.nombre));
   assert.ok(!flat.includes('Huevo') && !flat.includes('Tomate'), 'siguen en la lista: ' + flat.filter((n) => /huevo|tomate/i.test(n)));
-  assert.ok(flat.includes('Tomate triturado'), 'no debe confundir Tomate con Tomate triturado');
+  // "Tomate" en la heladera no debe excluir "Tomate triturado" (match por nombre exacto normalizado)
+  const synth = {
+    ...plan, heladera: ['Tomate'],
+    menu: [{ dia: 1, comidas: {
+      desayuno: { ingredientes: [{ nombre: 'Tomate', cantidad: 1, unidad: 'unidad', categoria: 'verduleria' }] },
+      almuerzo: { ingredientes: [{ nombre: 'Tomate triturado', cantidad: 100, unidad: 'g', categoria: 'almacen' }] },
+      cena: { ingredientes: [] },
+    } }],
+  };
+  const synthNames = buildShoppingList(synth).flatMap((g) => g.items.map((i) => i.nombre));
+  assert.ok(synthNames.includes('Tomate triturado'), 'Tomate no debe excluir a Tomate triturado');
+  assert.ok(!synthNames.includes('Tomate'));
   const resumen = resumenHeladera(plan);
   assert.equal(resumen.length, 2);
   assert.ok(resumen.every((i) => /\d/.test(i.texto)), 'sin cantidades en el resumen');
@@ -351,6 +362,121 @@ await test('el prompt incluye la heladera y planDesdeJSON la conserva', () => {
   const receta = (t) => ({ nombre: 'R ' + t, tiempo: 15, tags: [], tipos: [], ingredientes: [{ nombre: 'Huevo', cantidad: 1, unidad: 'unidad', categoria: 'lacteos' }], pasos: ['a', 'b'] });
   const plan = planDesdeJSON({ menu: [{ dia: 1, comidas: { desayuno: receta('d'), almuerzo: receta('a'), cena: receta('c') } }] }, { adultos: 1, ninos: [], heladera: ['Huevo'] });
   assert.deepEqual(plan.heladera, ['Huevo']);
+});
+
+/* ------------------------------------- v3: objetivo calórico y veracidad */
+await test('objetivo calórico: el plan llega al objetivo (±10% todos los días)', async () => {
+  for (const objetivo of [1600, 1800, 2000]) {
+    const plan = await generatePlan({ adultos: 2, ninos: [], dias: 5, enfoque: 'equilibrado', tipos: ['mediterranea'], restricciones: [], evitar: '', objetivoKcal: objetivo }, CON_NUTRI);
+    assert.equal(plan.objetivoKcal, objetivo);
+    assert.ok(plan.balance.logrado, `no logró ${objetivo}: ${JSON.stringify(plan.balance.dias)}`);
+    assert.ok(Math.abs(plan.balance.promedio - objetivo) <= objetivo * 0.05, `promedio ${plan.balance.promedio}`);
+    for (const d of plan.balance.dias) assert.ok(Math.abs(d.desvio) <= 10, `día ${d.dia}: ${d.desvio}%`);
+    assert.equal(kcalDiaPromedio(plan), plan.balance.promedio);
+  }
+});
+
+await test('objetivo calórico: sin objetivo no cambia nada (balance null)', async () => {
+  const plan = await generatePlan({ adultos: 2, ninos: [], dias: 5, enfoque: 'equilibrado', tipos: ['mediterranea'], restricciones: [], evitar: '' }, CON_NUTRI);
+  assert.equal(plan.objetivoKcal, null);
+  assert.equal(plan.balance, null);
+});
+
+await test('objetivo calórico: respeta restricciones y no repite en días seguidos', async () => {
+  const plan = await generatePlan({ adultos: 2, ninos: [], dias: 7, enfoque: 'equilibrado', tipos: [], restricciones: ['sin_tacc', 'sin_lactosa'], evitar: 'atún', objetivoKcal: 1900 }, CON_NUTRI);
+  for (let i = 0; i < 6; i++) for (const c of COMIDAS) assert.notEqual(plan.menu[i].comidas[c].id, plan.menu[i + 1].comidas[c].id);
+  for (const d of plan.menu) for (const c of COMIDAS) {
+    for (const ing of d.comidas[c].ingredientes) {
+      assert.ok(!(ing.alergenos || []).some((a) => a === 'gluten' || a === 'lactosa'), `${d.comidas[c].id} rompe restricción`);
+      assert.ok(!ing.nombre.toLowerCase().includes('atún'));
+    }
+  }
+});
+
+await test('objetivo inalcanzable: avisa y no inventa', async () => {
+  const plan = await generatePlan({ adultos: 2, ninos: [], dias: 3, enfoque: 'equilibrado', tipos: [], restricciones: [], evitar: '', objetivoKcal: 3000 }, CON_NUTRI);
+  assert.equal(plan.balance.logrado, false);
+  assert.ok(plan.avisos.some((a) => /No llega a 3000/.test(a)), JSON.stringify(plan.avisos));
+  assert.ok(plan.balance.promedio < 2600);
+});
+
+await test('cambiar una comida con objetivo mantiene el día dentro de ±12%', async () => {
+  let plan = await generatePlan({ adultos: 2, ninos: [], dias: 5, enfoque: 'equilibrado', tipos: ['mediterranea'], restricciones: [], evitar: '', objetivoKcal: 1900 }, CON_NUTRI);
+  for (let k = 0; k < 12; k++) {
+    const dia = 1 + (k % 5);
+    const tipo = COMIDAS[k % 3];
+    const res = await swapMeal(plan, dia, tipo, CON_NUTRI);
+    assert.ok(res.cambiada);
+    plan = res.plan;
+    const kcal = COMIDAS.reduce((s, c) => s + plan.menu[dia - 1].comidas[c].nutricion.kcal, 0);
+    assert.ok(Math.abs(kcal - 1900) / 1900 <= 0.12, `día ${dia} quedó en ${kcal} kcal tras cambiar ${tipo}`);
+  }
+});
+
+await test('los tags medibles dicen la verdad (proteico / liviano / rapido)', () => {
+  for (const r of CON_NUTRI) {
+    if (r.tags.includes('rapido')) assert.ok(r.tiempo <= 30, `${r.id} marcada rápida con ${r.tiempo} min`);
+    if (r.tags.includes('proteico')) assert.ok(r.nutricion.prot >= 25, `${r.id} marcada proteica con ${r.nutricion.prot} g`);
+    if (r.tags.includes('liviano')) assert.ok(r.nutricion.kcal <= 620 && r.nutricion.gras <= 28, `${r.id} liviana con ${r.nutricion.kcal} kcal / ${r.nutricion.gras} g`);
+  }
+  for (const tipo of COMIDAS) {
+    const rs = CON_NUTRI.filter((r) => r.tipo === tipo);
+    for (const tag of ['rapido', 'proteico', 'liviano']) {
+      assert.ok(rs.filter((r) => r.tags.includes(tag)).length >= 5, `pocas recetas "${tag}" de ${tipo}`);
+    }
+    // y al revés: toda receta que cumple el criterio debería estar etiquetada
+    for (const r of rs) {
+      if (r.nutricion.prot >= 25) assert.ok(r.tags.includes('proteico'), `${r.id} tiene ${r.nutricion.prot} g y no está marcada proteica`);
+      if (r.nutricion.kcal <= 620 && r.nutricion.gras <= 28) assert.ok(r.tags.includes('liviano'), `${r.id} cumple liviano y no está marcada`);
+      if (r.tiempo <= 30) assert.ok(r.tags.includes('rapido'), `${r.id} se hace en ${r.tiempo} min y no está marcada rápida`);
+    }
+  }
+  assert.ok(ETIQUETAS.proteico.desc.includes('25'));
+});
+
+await test('tabla nutricional: cada alimento declara su fuente y los pesos por unidad/cda', () => {
+  assert.ok(nutData.fuente && /USDA/.test(nutData.fuente.organismo));
+  assert.ok(nutData.fuente.datasets.length >= 1 && nutData.fuente.descargado);
+  const alimentos = nutData.alimentos;
+  assert.equal(Object.keys(alimentos).length, 85);
+  let conUsda = 0;
+  for (const [nombre, d] of Object.entries(alimentos)) {
+    assert.ok((d.usda && Number.isFinite(d.usda.fdc_id) && d.usda.desc) || d.estimado, `${nombre} sin fuente declarada`);
+    if (d.usda) conUsda += 1;
+    assert.ok(Number.isFinite(d.kcal) && Number.isFinite(d.prot) && Number.isFinite(d.carb) && Number.isFinite(d.gras), `${nombre} con macros inválidos`);
+  }
+  assert.ok(conUsda >= 80, `solo ${conUsda}/85 con ficha USDA`);
+  for (const r of RECETAS) {
+    for (const i of r.ingredientes) {
+      const d = alimentos[i.nombre];
+      assert.ok(d, `"${i.nombre}" (${r.id}) no está en nutricion.json`);
+      if (i.unidad === 'unidad') assert.ok(Number.isFinite(d.gUnidad), `${i.nombre}: falta gUnidad`);
+      if (i.unidad === 'cda') assert.ok(Number.isFinite(d.gCda), `${i.nombre}: falta gCda`);
+    }
+  }
+});
+
+await test('alérgenos prudentes: caldo con gluten y avisos de rótulo', () => {
+  const conCaldo = RECETAS.filter((r) => r.ingredientes.some((i) => i.nombre === 'Caldo de verduras (cubito)'));
+  assert.ok(conCaldo.length > 0);
+  for (const r of conCaldo) {
+    assert.ok(r.ingredientes.find((i) => i.nombre === 'Caldo de verduras (cubito)').alergenos.includes('gluten'));
+  }
+  assert.ok(alertaIngrediente('Caldo de verduras (cubito)'));
+  assert.ok(alertaIngrediente('Salsa de soja'));
+  assert.ok(alertaIngrediente('Jamón cocido'));
+  assert.equal(alertaIngrediente('Papa'), null);
+  // los 64 combos siguen teniendo al menos 3 opciones por comida
+  const keys = Object.keys(RESTRICCIONES);
+  let minimo = 99;
+  for (let m = 0; m < 64; m++) {
+    const banned = new Set(keys.filter((_, i) => m & (1 << i)).map((k) => RESTRICCIONES[k].alergeno));
+    for (const tipo of COMIDAS) {
+      const n = RECETAS.filter((r) => r.tipo === tipo && !r.ingredientes.some((i) => (i.alergenos || []).some((a) => banned.has(a)))).length;
+      minimo = Math.min(minimo, n);
+    }
+  }
+  assert.ok(minimo >= 3, `peor combo con ${minimo} opciones`);
 });
 
 console.log(`\n${ok} tests OK${process.exitCode ? ' (con fallas)' : ''}`);
