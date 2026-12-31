@@ -2,6 +2,8 @@
 
 Web app **mobile-first** para planificar Desayuno / Almuerzo / Cena y generar automáticamente la **lista de compras consolidada**, sin backend.
 
+**Demo en vivo:** https://fedelopezcardoso.github.io/Recetas_y_compras/
+
 - Wizard de 6 pasos con barra de progreso, botón atrás y CTA fijo abajo.
 - Porciones equivalentes: adulto = 1.0 · niño 0–3 = 0.3 · 4–8 = 0.5 · 9–13 = 0.75 · 14+ = 1.0.
 - Ilustración SVG dinámica: mesa ámbar con platos (adultos naranja, niños verdes más chicos) que se agregan/quitan y se redistribuyen.
@@ -49,6 +51,8 @@ git push -u origin main
 
 Después en el repo: **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save**.
 En ~1 minuto queda en `https://<usuario>.github.io/<repo>/` (y se puede instalar como app desde el navegador).
+
+Este repo ya está publicado: `git push origin main` y en ~1 minuto se actualiza https://fedelopezcardoso.github.io/Recetas_y_compras/. Si cambiás archivos estáticos y el navegador no los toma, subí `VERSION` en `sw.js` (el service worker cachea la versión anterior).
 
 `package.json` y `scripts/` no molestan al sitio publicado (son sólo para tests locales).
 
