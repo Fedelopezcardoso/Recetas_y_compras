@@ -1,6 +1,6 @@
 /* Service worker: cache-first con revalidación en segundo plano (offline OK).
  * Subí VERSION cuando cambies archivos para forzar el refresco en la próxima visita. */
-const VERSION = 'mealplanner-v5';
+const VERSION = 'mealplanner-v6';
 const RECURSOS = [
   './',
   './index.html',

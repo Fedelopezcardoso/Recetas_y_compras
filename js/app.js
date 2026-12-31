@@ -166,9 +166,13 @@ function paso1() {
     </header>
 
     <div class="atajos">
-      <button class="atajo" data-action="receta-random">
+      <button class="atajo atajo--azar" data-action="receta-random">
         <span class="atajo-img">${img('atajo-receta', '', '')}</span>
         <span class="atajo-txt"><b>🎲 Receta al azar</b><small>¿Qué comemos hoy?</small></span>
+        <span class="atajo-brillo" aria-hidden="true"></span>
+        <span class="destello destello--1" aria-hidden="true">✦</span>
+        <span class="destello destello--2" aria-hidden="true">✦</span>
+        <span class="destello destello--3" aria-hidden="true">✦</span>
       </button>
       <button class="atajo" data-action="ir-heladera">
         <span class="atajo-img">${img('atajo-heladera', '', '')}</span>
@@ -891,7 +895,7 @@ function htmlModalAzar() {
     r, porciones,
     etiqueta: `<span class="meal-tipo meal-tipo--azar">🎲 ${NOMBRE_COMIDA[r.tipo] || 'Receta'} · al azar</span>`,
     extraBody: '<p class="nota nota--azar">Idea suelta: no está en tu plan. Tocá «Otra al azar» para ver más, o cerrá y armá tu plan como siempre.</p>',
-    pie: `<button class="btn btn--ghost" data-action="azar-otra">🎲 Otra al azar</button>
+    pie: `<button class="btn btn--ghost btn--brillo" data-action="azar-otra">🎲 Otra al azar</button>
           <button class="btn btn--primary" data-action="cerrar-modal">Listo</button>`,
   });
 }
