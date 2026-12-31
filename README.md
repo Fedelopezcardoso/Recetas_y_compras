@@ -1,4 +1,4 @@
-# 🍽️Planeador de comida — MVP
+# 🍽️Planificador de comida — MVP
 
 Web app **mobile-first** para planificar Desayuno / Almuerzo / Cena y generar automáticamente la **lista de compras consolidada**, sin backend.
 
